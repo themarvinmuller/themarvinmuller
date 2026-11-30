@@ -31,6 +31,7 @@ def wa_btn(label="Agendar pelo WhatsApp", extra=""):
 NAV = [
     ("/", "Início"),
     ("/terapia-act-rio-grande", "Terapia ACT"),
+    ("/toc-rio-grande", "TOC"),
     ("/ansiedade-depressao-rio-grande", "O que eu atendo"),
     ("/atendimento-online", "Online e presencial"),
     ("/ipe-saude", "IPE Saúde"),
@@ -112,7 +113,7 @@ def faq_html(faqs):
     fix = lambda a: re.sub(r"\[([^\]]+)\]", lambda m: ph(m.group(1)), a)
     return "\n".join(f"<details><summary>{q}</summary><p>{fix(a)}</p></details>" for q, a in faqs)
 
-def cta_band(title="Vamos conversar?", text="Agende sua primeira consulta, presencial no Centro de Rio Grande ou online."):
+def cta_band(title="Agende uma consulta", text="Me chame no WhatsApp. Atendo no Centro de Rio Grande e online."):
     return f'''
 <section class="block" style="padding-top:0"><div class="wrap">
   <div class="cta-band">
@@ -155,7 +156,7 @@ def page(path, title, desc, body, schemas, crumb=None):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 {ld}
 </head>
@@ -203,156 +204,175 @@ def page(path, title, desc, body, schemas, crumb=None):
 # ---------------------------------------------------------------- páginas
 
 HOME_FAQ = [
-    ("Como funciona a primeira consulta?", "A primeira consulta é um momento para você contar o que está vivendo e o que espera da terapia. Conversamos sobre seus objetivos e sobre como o acompanhamento pode funcionar para você. Cada sessão dura cerca de 50 minutos."),
-    ("Você atende pelo IPE Saúde?", "Sim. Atendo pelo IPE Saúde. Entre em contato pelo WhatsApp para confirmar como fica o agendamento pelo seu plano."),
-    ("O atendimento online funciona tão bem quanto o presencial?", "Para a maioria das pessoas, sim. As sessões online seguem a mesma estrutura das presenciais, por vídeo, e são uma boa opção para quem tem rotina corrida ou mora fora de Rio Grande."),
-    ("Qual a abordagem que você usa?", "Trabalho com terapia comportamental, com especialização em Terapia de Aceitação e Compromisso (ACT). Também uso mindfulness e tenho formação em Psicoterapia Analítica Funcional (FAP)."),
-    ("Qual o valor da consulta?", "Os valores são informados pelo WhatsApp. Aceito dinheiro, PIX, transferência bancária e IPE Saúde."),
-    ("Onde fica o consultório?", "No Edifício Le Grand, Rua Zalony, 160, Centro de Rio Grande/RS."),
+    ("Como é a primeira consulta?", "Na primeira consulta eu quero entender o que trouxe você até aqui: o que está acontecendo, desde quando e como isso aparece no seu dia a dia. A consulta dura cerca de 50 minutos."),
+    ("Você atende pelo IPE Saúde?", "Sim. Atendo pelo IPE Saúde e pelo IPERS Saúde. Me chame no WhatsApp que eu explico como fazer o agendamento pelo plano."),
+    ("Atende online?", "Sim. A consulta online é por vídeo e segue o mesmo formato da presencial. Atendo adultos de qualquer cidade."),
+    ("Qual é a sua abordagem?", "Trabalho com terapia comportamental (análise do comportamento). Tenho especialização em Terapia de Aceitação e Compromisso (ACT), formação em Psicoterapia Analítica Funcional (FAP) e uso mindfulness nos atendimentos."),
+    ("Preciso de psiquiatra também?", "Depende do caso. Em alguns quadros, como TOC e depressão, o tratamento costuma funcionar melhor com terapia e acompanhamento psiquiátrico juntos. Se for indicado, eu converso com você sobre isso."),
+    ("Qual o valor da consulta?", "O valor é passado pelo WhatsApp. Aceito Pix, dinheiro, transferência, IPE Saúde e IPERS Saúde."),
 ]
 
 home = f'''
-<section class="hero"><div class="display" aria-hidden="true">PRESENÇA</div><div class="wrap">
+<section class="hero"><div class="wrap">
   <div>
-    <span class="eyebrow">Psicóloga em Rio Grande/RS · Presencial e online</span>
-    <h1>Psicóloga em Rio Grande para adultos que querem viver com <em>mais leveza</em></h1>
-    <p class="lead">Sou a Bruna Almeida, psicóloga clínica especializada em Terapia de Aceitação e Compromisso (ACT). Ajudo adultos a lidar com ansiedade, depressão e momentos difíceis, para que voltem a investir no que importa para eles.</p>
-    <div class="ctas">{wa_btn()}<a class="btn btn-ghost" href="/terapia-act-rio-grande">Conhecer a terapia ACT</a></div>
+    <p class="kicker">Psicóloga · CRP 07/24504 · Rio Grande/RS</p>
+    <h1>Bruna Almeida, psicóloga em Rio Grande</h1>
+    <p class="lead">Atendo adultos no Centro de Rio Grande e online. Trabalho com terapia comportamental e Terapia de Aceitação e Compromisso (ACT), principalmente com ansiedade, depressão e TOC.</p>
+    <div class="ctas">{wa_btn()}<a class="btn btn-ghost" href="#sobre">Conhecer meu trabalho</a></div>
     <ul class="badges">
-      <li><b>5,0</b> ★ · 31 avaliações no Doctoralia</li>
-      <li>Aceita <b>IPE Saúde</b></li>
-      <li>CRP 07/24504</li>
+      <li>Nota 5,0 em 31 avaliações no Doctoralia</li>
+      <li>Atende IPE Saúde</li>
+      <li>Presencial e online</li>
     </ul>
   </div>
-  <div class="portrait"><div class="ph-block">[Foto profissional da Bruna — retrato vertical, luz natural]</div></div>
-</div></section>
-
-<section class="block alt"><div class="wrap">
-  <span class="eyebrow">Como posso ajudar</span>
-  <h2>Terapia para o que <em>pesa</em> no dia a dia</h2>
-  <p style="max-width:44em;color:var(--muted)">Atendo adultos em Rio Grande e região, no consultório no Centro ou por vídeo. Estes são alguns dos temas mais comuns na clínica:</p>
-  <div class="grid-3" style="margin-top:28px">
-    <div class="card"><h3>Ansiedade e pânico</h3><p>Preocupação constante, crises de pânico, agorafobia, medo que trava a rotina.</p><a class="more" href="/ansiedade-depressao-rio-grande#ansiedade">Saiba mais →</a></div>
-    <div class="card"><h3>Depressão e humor</h3><p>Tristeza persistente, desânimo, distimia e alterações de humor.</p><a class="more" href="/ansiedade-depressao-rio-grande#depressao">Saiba mais →</a></div>
-    <div class="card"><h3>Relações e habilidades sociais</h3><p>Fobia social, dificuldade de se expressar, conflitos nos relacionamentos.</p><a class="more" href="/ansiedade-depressao-rio-grande#relacoes">Saiba mais →</a></div>
-    <div class="card"><h3>Estresse</h3><p>Sobrecarga, esgotamento e situações que parecem maiores do que você consegue dar conta.</p><a class="more" href="/ansiedade-depressao-rio-grande#estresse">Saiba mais →</a></div>
-    <div class="card"><h3>TOC e pensamentos repetitivos</h3><p>Pensamentos que não saem da cabeça e rituais que tomam tempo e energia.</p><a class="more" href="/ansiedade-depressao-rio-grande#toc">Saiba mais →</a></div>
-    <div class="card"><h3>Trauma e autolesão</h3><p>Acolhimento para quem passou por eventos difíceis (TEPT) ou se machuca para aliviar a dor.</p><a class="more" href="/ansiedade-depressao-rio-grande#trauma">Saiba mais →</a></div>
-  </div>
-</div></section>
-
-<section class="block"><div class="wrap grid-2">
-  <div>
-    <span class="eyebrow">Minha abordagem</span>
-    <h2>Terapia de Aceitação e Compromisso (ACT) em Rio Grande</h2>
-    <p>A ACT é uma terapia comportamental contextual, com base em pesquisa científica. Em vez de travar uma luta contra pensamentos e emoções difíceis, você aprende a se relacionar com eles de outro jeito e a agir de acordo com aquilo que valoriza.</p>
-    <p>Na prática, a terapia ajuda você a sair do piloto automático, entender o que mantém o sofrimento e dar passos concretos na direção da vida que quer construir.</p>
-    <a class="btn btn-ghost" href="/terapia-act-rio-grande">Entender a ACT</a>
-  </div>
-  <div class="card">
-    <h3>O que você leva da terapia</h3>
-    <ul class="checks">
-      <li>Mais clareza sobre o que você sente e por quê</li>
-      <li>Formas práticas de lidar com ansiedade e pensamentos difíceis</li>
-      <li>Atenção ao momento presente, com mindfulness</li>
-      <li>Escolhas guiadas pelos seus valores, não pelo medo</li>
-    </ul>
-  </div>
+  <div class="portrait"><div class="ph-block">[Foto da Bruna (pode ser uma do Instagram)]</div></div>
 </div></section>
 
 <section class="block alt" id="sobre"><div class="wrap grid-2">
-  <div class="ph-block" style="min-height:320px;display:flex;align-items:center;justify-content:center">[Foto da Bruna no consultório ou do Edifício Le Grand]</div>
   <div>
-    <span class="eyebrow">Sobre mim</span>
-    <h2>Bruna <em>Almeida</em></h2>
-    <div class="stats"><div><strong>9+</strong><span>anos de clínica</span></div><div><strong>5,0</strong><span>31 avaliações</span></div><div><strong>ACT</strong><span>especialização</span></div></div>
-    <p>Sou formada em Psicologia pela Universidade Federal do Rio Grande (FURG) {ph("ano: 2014 ou 2015?")}, mestre em Sociologia pela UFPel e especialista em Terapia de Aceitação e Compromisso (ACT). Também tenho formação em Psicoterapia Analítica Funcional (FAP) pelo Instituto CECONTE e especialização em trabalho social com famílias e comunidades.</p>
-    <p>São {ph("9 ou 10")} anos de experiência clínica. Atuei como psicóloga na Prefeitura de Rio Grande e hoje sou professora do curso de Psicologia da Faculdade Anhanguera, onde também supervisiono estágios clínicos.</p>
-    <p>{ph("Um parágrafo pessoal da Bruna: por que escolheu a psicologia, como gosta de conduzir as sessões")}</p>
-    <ul class="badges"><li>CRP 07/24504</li><li>Analista do comportamento</li><li>ACT · FAP · Mindfulness</li></ul>
+    <h2>Como eu trabalho</h2>
+    <p>Na terapia comportamental, a gente parte de uma ideia: todo comportamento tem uma função, por mais difícil que seja perceber. Por isso as primeiras sessões são para entender o que está acontecendo com você, em que situações o sofrimento aparece e o que faz ele se manter.</p>
+    <p>Com isso em mãos, trabalhamos juntos formas mais saudáveis de lidar com o que você sente. O objetivo é que, com o tempo, você consiga observar e cuidar de si mesmo sem depender da terapia.</p>
+    <p>Cada pessoa é única e cada caso pede um plano próprio. Não existe receita pronta.</p>
+  </div>
+  <div>
+    <h2>Formação</h2>
+    <ul class="list">
+      <li>Psicologia pela Universidade Federal do Rio Grande (FURG) {ph("2014 ou 2015?")}</li>
+      <li>Mestrado em Sociologia pela UFPel</li>
+      <li>Especialização em Terapia de Aceitação e Compromisso (ACT)</li>
+      <li>Formação em Psicoterapia Analítica Funcional (FAP) pelo Instituto CECONTE</li>
+      <li>Especialização em trabalho social com famílias e comunidades</li>
+    </ul>
+    <h2 style="margin-top:32px">Experiência</h2>
+    <ul class="list">
+      <li>{ph("9 ou 10")} anos de clínica</li>
+      <li>Psicóloga na Prefeitura de Rio Grande</li>
+      <li>Professora do curso de Psicologia da Faculdade Anhanguera, em Rio Grande, onde também supervisiono estágios clínicos</li>
+    </ul>
   </div>
 </div></section>
 
 <section class="block"><div class="wrap">
-  <span class="eyebrow">Como começar</span>
-  <h2>Do primeiro contato à <em>primeira sessão</em></h2>
-  <div class="steps" style="margin-top:24px">
-    <div><h3>Mande uma mensagem</h3><p>Pelo WhatsApp, conte brevemente o que procura e se prefere presencial, online ou IPE Saúde.</p></div>
-    <div><h3>Escolha o horário</h3><p>Combinamos o melhor dia e horário para você. {ph("prazo médio para primeira consulta")}</p></div>
-    <div><h3>Primeira consulta</h3><p>Uma conversa de cerca de 50 minutos para entender sua história e definir objetivos.</p></div>
+  <h2>O que eu atendo</h2>
+  <p class="intro">Atendo adultos. Estes são os temas que mais aparecem no consultório:</p>
+  <div class="grid-3">
+    <a class="card link" href="/toc-rio-grande"><h3>TOC</h3><p>Pensamentos que se repetem, rituais de contagem, verificação ou limpeza, arrancar cabelo, coçar a pele até ferir.</p></a>
+    <a class="card link" href="/ansiedade-depressao-rio-grande#ansiedade"><h3>Ansiedade e pânico</h3><p>Preocupação o tempo todo, crises de pânico, medo de sentir medo, fobias e agorafobia.</p></a>
+    <a class="card link" href="/ansiedade-depressao-rio-grande#depressao"><h3>Depressão</h3><p>Desânimo, falta de interesse pelas coisas, distimia e alterações de humor.</p></a>
+    <a class="card link" href="/ansiedade-depressao-rio-grande#relacoes"><h3>Fobia social e relacionamentos</h3><p>Medo de julgamento, dificuldade de se colocar, conflitos que se repetem.</p></a>
+    <a class="card link" href="/ansiedade-depressao-rio-grande#estresse"><h3>Estresse</h3><p>Sobrecarga, cobrança e cansaço que não passa com descanso.</p></a>
+    <a class="card link" href="/ansiedade-depressao-rio-grande#trauma"><h3>Trauma e autolesão</h3><p>Acompanhamento para TEPT e para quem se machuca como forma de aliviar a dor.</p></a>
   </div>
 </div></section>
 
-<section class="block alt"><div class="wrap">
-  <div class="rating-big">
-    <span class="num">5,0</span>
-    <div><div class="stars" aria-label="5 de 5 estrelas">★★★★★</div><div>31 avaliações de pacientes no Doctoralia</div></div>
-    <a class="btn btn-ghost btn-sm" href="{DOCTORALIA}" target="_blank" rel="noopener">Ler as avaliações</a>
-  </div>
-  <p style="color:var(--muted);max-width:44em">Os pontos mais citados pelos pacientes são atenção durante a consulta, pontualidade e eficácia do tratamento.</p>
-  <p class="ph-block" style="text-align:left">[Depoimentos: o Código de Ética do psicólogo restringe o uso de depoimentos de pacientes em publicidade. Por isso o rascunho só mostra a nota e o link para o Doctoralia. Confirmar com a Bruna antes de exibir trechos.]</p>
-</div></section>
-
-<section class="block"><div class="wrap grid-2">
+<section class="block alt"><div class="wrap grid-2">
   <div>
-    <span class="eyebrow">Onde atendo</span>
-    <h2>Consultório no Centro de Rio Grande</h2>
-    <p>{ADDR}.</p>
-    <p>Atendo também pacientes do Cassino e de São José do Norte, e online para todo o Rio Grande do Sul e o Brasil.</p>
-    <p>Horários: {ph("dias e horários")}<br>Estacionamento e acessibilidade: {ph("tem elevador? estacionamento próximo?")}</p>
-    <p><a href="/atendimento-online">Como funciona o atendimento online →</a></p>
+    <h2>Terapia de Aceitação e Compromisso (ACT)</h2>
+    <p>Na ACT, a gente entende que o problema não são os pensamentos ou as emoções em si. O sofrimento cresce quando passamos a tratar o que pensamos como verdade absoluta e quando gastamos energia tentando controlar ou fugir de tudo que incomoda.</p>
+    <p>Na terapia você aprende a perceber esses pensamentos de outro jeito e a fazer escolhas a partir do que é importante para você.</p>
+    <a class="btn btn-ghost" href="/terapia-act-rio-grande">Entender melhor a ACT</a>
+  </div>
+  <div>
+    <h2>Mindfulness</h2>
+    <p>Uso mindfulness como parte do tratamento, principalmente na ansiedade. É uma técnica estudada e validada, que ajuda no autoconhecimento, na autoaceitação e na atenção, além de ajudar a relaxar.</p>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2>Como agendar</h2>
+  <ol class="steps">
+    <li><h3>Me chame no WhatsApp</h3><p>Diga se prefere presencial ou online e se vai usar o IPE Saúde.</p></li>
+    <li><h3>Combinamos o horário</h3><p>Vemos juntos o melhor dia e horário. {ph("horários de atendimento")}</p></li>
+    <li><h3>Primeira consulta</h3><p>Cerca de 50 minutos, no consultório ou por vídeo.</p></li>
+  </ol>
+</div></section>
+
+<section class="block alt"><div class="wrap grid-2">
+  <div>
+    <h2>Consultório</h2>
+    <p>{ADDR}</p>
+    <p>Recebo também pacientes do Cassino e de São José do Norte. O atendimento online é para adultos de qualquer cidade.</p>
+    <p>Horários: {ph("dias e horários")}</p>
+    <p><a href="{DOCTORALIA}" target="_blank" rel="noopener">Ver avaliações no Doctoralia</a> (nota 5,0, 31 avaliações)</p>
   </div>
   <div class="map"><iframe title="Mapa do consultório" loading="lazy" src="https://www.google.com/maps?q={MAPS_Q}&output=embed"></iframe></div>
 </div></section>
 
-<section class="block alt"><div class="wrap" style="max-width:820px">
-  <span class="eyebrow">Dúvidas frequentes</span>
-  <h2>Perguntas sobre a terapia</h2>
+<section class="block"><div class="wrap" style="max-width:820px">
+  <h2>Perguntas frequentes</h2>
   {faq_html(HOME_FAQ)}
 </div></section>
-<div style="height:72px"></div>
 {cta_band()}
 '''
 
 ACT_FAQ = [
-    ("O que é Terapia de Aceitação e Compromisso (ACT)?", "A ACT é uma terapia comportamental contextual, apoiada em pesquisa científica, que ajuda a pessoa a se relacionar de forma mais flexível com pensamentos e emoções difíceis e a agir de acordo com os próprios valores."),
-    ("A ACT serve para ansiedade?", "Sim. A ACT tem estudos para ansiedade, depressão, estresse, dor crônica e outras dificuldades. Ela é uma das abordagens que uso como base no consultório em Rio Grande e no atendimento online."),
-    ("ACT é diferente da TCC?", "As duas são terapias comportamentais. A TCC tradicional costuma focar em mudar o conteúdo dos pensamentos. A ACT foca em mudar a relação com eles, para que deixem de comandar suas escolhas."),
-    ("Quanto tempo dura a terapia ACT?", "Depende dos seus objetivos. Na primeira consulta conversamos sobre o que você busca e combinamos como acompanhar a evolução."),
+    ("O que é a Terapia de Aceitação e Compromisso?", "É uma terapia que faz parte das Terapias Comportamentais Contextuais. Ela ajuda a pessoa a se relacionar de outro jeito com pensamentos e emoções difíceis e a agir de acordo com o que é importante para ela."),
+    ("A ACT ajuda com ansiedade?", "Sim. Muita gente sofre com o medo de sentir ansiedade, e isso costuma acontecer quando lidamos com as nossas emoções de forma punitiva. A ACT tem muito a ajudar nesse processo."),
+    ("ACT serve para TOC?", "Sim. No TOC, o sofrimento aumenta quando a pessoa se prende aos pensamentos obsessivos e tenta eliminá-los a todo custo. A ACT trabalha justamente essa relação com os pensamentos."),
+    ("Quanto tempo dura a terapia?", "Não tem resposta única. Depende do que você está vivendo e dos seus objetivos. Na primeira consulta a gente conversa sobre isso."),
 ]
 
 act = f'''
 <section class="page-head"><div class="wrap">
   <div class="crumbs"><a href="/">Início</a> › Terapia ACT</div>
-  <span class="eyebrow">Terapia ACT em Rio Grande/RS</span>
   <h1>Terapia de Aceitação e Compromisso (ACT) em Rio Grande</h1>
-  <p class="lead">Uma terapia comportamental, baseada em evidências, para você parar de lutar contra o que sente e voltar a investir no que importa.</p>
+  <p class="lead">Sou especialista em ACT e uso essa abordagem como base dos meus atendimentos, presenciais no Centro de Rio Grande e online.</p>
   <div style="margin-top:22px">{wa_btn("Agendar uma consulta")}</div>
 </div></section>
 <section class="block" style="padding-top:20px"><div class="wrap prose">
   <h2>O que é a ACT</h2>
-  <p>A Terapia de Aceitação e Compromisso, conhecida pela sigla em inglês ACT (lê-se “act”), faz parte das chamadas terapias comportamentais contextuais. Ela parte de uma ideia simples: boa parte do sofrimento cresce quando tentamos controlar ou evitar pensamentos e emoções desconfortáveis a qualquer custo.</p>
-  <p>Na ACT, o objetivo não é eliminar a ansiedade ou a tristeza, e sim fazer com que elas deixem de decidir por você. Assim sobra espaço para uma vida com mais sentido.</p>
-  <h2>Os seis processos da ACT</h2>
-  <ul class="checks">
-    <li><b>Aceitação:</b> abrir espaço para emoções difíceis em vez de brigar com elas.</li>
-    <li><b>Desfusão:</b> ver pensamentos como pensamentos, não como ordens ou verdades.</li>
-    <li><b>Momento presente:</b> prestar atenção ao aqui e agora, com apoio de mindfulness.</li>
-    <li><b>Eu como contexto:</b> perceber que você é maior do que aquilo que sente.</li>
-    <li><b>Valores:</b> esclarecer o que realmente importa para você.</li>
-    <li><b>Ação comprometida:</b> dar passos concretos nessa direção, mesmo com desconforto.</li>
+  <p>A ACT (Terapia de Aceitação e Compromisso) faz parte das Terapias Comportamentais Contextuais. Ela parte da ideia de que o problema não são os pensamentos ou as emoções em si.</p>
+  <p>O sofrimento aumenta por dois caminhos principais:</p>
+  <ul class="list">
+    <li><b>Fusão com os pensamentos:</b> quando a gente trata o que pensa como uma verdade absoluta e deixa isso decidir o que faz.</li>
+    <li><b>Esquiva experiencial:</b> quando a gente tenta o tempo todo controlar, evitar ou eliminar qualquer desconforto.</li>
   </ul>
-  <div class="callout">Sou especialista em ACT e tenho formação em Psicoterapia Analítica Funcional (FAP), outra terapia comportamental contextual que olha para a relação terapêutica como espaço de mudança. Uso mindfulness como parte do trabalho.</div>
-  <h2>Para quem a ACT é indicada</h2>
-  <p>A ACT é usada com adultos que enfrentam ansiedade, crises de pânico, depressão, estresse, fobia social, TOC e outras dificuldades. Também ajuda quem sente que está “travado” e quer tomar decisões mais alinhadas com o que valoriza.</p>
-  <h2>Como é a terapia ACT no consultório</h2>
-  <p>As sessões duram cerca de 50 minutos. Começamos entendendo sua história e o que mantém o sofrimento hoje, com base na análise do comportamento. A partir daí, trabalhamos exercícios práticos e combinamos pequenos passos para a semana.</p>
-  <p>Atendo presencialmente no Centro de Rio Grande e online para quem está no Cassino, em São José do Norte, em outras cidades do RS ou do Brasil.</p>
-  <p>{ph("Opcional: como a Bruna descreve, com as palavras dela, uma sessão típica de ACT")}</p>
-  <h2>Perguntas frequentes sobre ACT</h2>
+  <p>Na terapia você aprende a perceber os pensamentos como pensamentos, a abrir espaço para emoções difíceis e a fazer escolhas a partir dos seus valores.</p>
+  <h2>Como é na prática</h2>
+  <p>As consultas duram cerca de 50 minutos. Junto com a ACT uso a análise funcional, da análise do comportamento: buscamos entender a função de cada comportamento, em que situações ele aparece e o que mantém o sofrimento. Não existe uma resposta pronta para cada caso, e essa é uma das riquezas das terapias comportamentais.</p>
+  <p>Também tenho formação em Psicoterapia Analítica Funcional (FAP), que olha para a própria relação entre paciente e terapeuta como espaço de mudança, e uso mindfulness.</p>
+  <h2>Para quem é indicada</h2>
+  <p>Atendo com ACT adultos com ansiedade, pânico, depressão, TOC, fobia social, estresse e outras dificuldades.</p>
+  <h2>Perguntas frequentes</h2>
   {faq_html(ACT_FAQ)}
 </div></section>
-{cta_band("Quer experimentar a ACT?", "Atendimento presencial em Rio Grande e online. Aceito IPE Saúde.")}
+{cta_band("Quer saber se a ACT faz sentido para você?", "Me chame no WhatsApp. Atendo no Centro de Rio Grande e online.")}
+'''
+
+TOC_FAQ = [
+    ("TOC tem tratamento?", "Sim. O TOC é tratável com terapia comportamental e, quando indicado, com acompanhamento psiquiátrico. Não tratar pode fazer os sintomas piorarem com o tempo."),
+    ("Pensamentos intrusivos de conteúdo sexual ou agressivo são TOC?", "Esse tema é comum no TOC. Para saber se é o seu caso, é preciso uma avaliação individual, olhando também o quanto isso atrapalha a sua rotina."),
+    ("Contar coisas o tempo todo pode ser TOC?", "Pode. A contagem é um ritual comum. Cada pessoa expressa os sintomas de um jeito, por isso a avaliação é individual."),
+    ("Arrancar cabelo ou coçar a pele até ferir tem a ver com TOC?", "Arrancar o cabelo pode ser tricotilomania, que é do mesmo grupo do TOC. Coçar a pele até ferir também costuma vir junto com pensamentos obsessivos. Os dois são tratáveis com terapia comportamental."),
+    ("Preciso tomar remédio?", "Nem sempre. Em muitos casos de TOC o melhor resultado vem de terapia e acompanhamento psiquiátrico juntos. Se for o seu caso, conversamos sobre isso."),
+]
+
+toc = f'''
+<section class="page-head"><div class="wrap">
+  <div class="crumbs"><a href="/">Início</a> › TOC</div>
+  <h1>Tratamento para TOC em Rio Grande</h1>
+  <p class="lead">O TOC é um dos temas com que mais trabalho. É um quadro tratável com terapia comportamental, no consultório no Centro de Rio Grande ou online.</p>
+  <div style="margin-top:22px">{wa_btn("Agendar uma consulta")}</div>
+</div></section>
+<section class="block" style="padding-top:20px"><div class="wrap prose">
+  <h2>O que é o TOC</h2>
+  <p>O Transtorno Obsessivo-Compulsivo envolve pensamentos obsessivos, que aparecem sem a pessoa querer e causam muito desconforto, e rituais ou compulsões que a pessoa faz para tentar aliviar esse desconforto.</p>
+  <p>Cada paciente expressa os sintomas de um jeito. Alguns exemplos que aparecem no consultório:</p>
+  <ul class="list">
+    <li>Pensamentos intrusivos, inclusive de conteúdo sexual ou agressivo</li>
+    <li>Contagem, verificação, limpeza ou organização repetidas</li>
+    <li>Acumular objetos ou recolher coisas na rua</li>
+    <li>Arrancar o cabelo (tricotilomania) ou coçar a pele até ferir</li>
+    <li>Dificuldade para começar tarefas, demora para terminar trabalhos e queda no rendimento nos estudos</li>
+  </ul>
+  <h2>Como é o tratamento</h2>
+  <p>Trabalho com terapia comportamental e Terapia de Aceitação e Compromisso (ACT). No TOC, o sofrimento aumenta quando a pessoa se prende aos pensamentos como se fossem verdade e tenta eliminá-los a qualquer custo. Na terapia trabalhamos essa relação com os pensamentos e a redução dos rituais.</p>
+  <p>Quando é indicado, o tratamento acontece junto com acompanhamento psiquiátrico.</p>
+  <h2>Perguntas frequentes sobre TOC</h2>
+  {faq_html(TOC_FAQ)}
+</div></section>
+{cta_band("Quer conversar sobre o que você está vivendo?", "Me chame no WhatsApp. Atendo no Centro de Rio Grande e online, e aceito IPE Saúde.")}
 '''
 
 DEM_FAQ = [
@@ -372,7 +392,6 @@ def dem_section(id_, title, text, items):
 dem = f'''
 <section class="page-head"><div class="wrap">
   <div class="crumbs"><a href="/">Início</a> › O que eu atendo</div>
-  <span class="eyebrow">Psicóloga para adultos em Rio Grande</span>
   <h1>Terapia para ansiedade, depressão e outras demandas em Rio Grande</h1>
   <p class="lead">Atendo adultos no Centro de Rio Grande e online. Veja os temas mais comuns na clínica e como a terapia comportamental e a ACT podem ajudar.</p>
   <div style="margin-top:22px">{wa_btn()}</div>
@@ -382,7 +401,7 @@ dem = f'''
 {dem_section("depressao", "Depressão e alterações de humor", "Desânimo, perda de interesse, cansaço e a sensação de que nada vai mudar. A terapia ajuda a retomar aos poucos atividades com sentido e a lidar com pensamentos que puxam para baixo.", ["Depressão", "Distimia", "Alterações do humor"])}
 {dem_section("relacoes", "Relacionamentos e habilidades sociais", "Dificuldade para se colocar, medo de julgamento, conflitos que se repetem. Trabalhamos habilidades sociais na prática, para você se relacionar com mais segurança.", ["Fobia social", "Treinamento de habilidades sociais", "Conflitos de relacionamento", "Dificuldades no relacionamento"])}
 {dem_section("estresse", "Estresse e sobrecarga", "Rotina pesada, cobrança, trabalho e responsabilidades que se acumulam. A terapia ajuda a reconhecer limites e a escolher onde colocar sua energia.", ["Estresse", "Transtornos de estresse", "Mindfulness"])}
-{dem_section("toc", "TOC e pensamentos obsessivos", "Pensamentos intrusivos e rituais que consomem tempo. A abordagem comportamental tem estratégias específicas para reduzir o peso desses pensamentos.", ["TOC", "Personalidade obsessivo-compulsiva"])}
+{dem_section("toc", "TOC e pensamentos obsessivos", "Pensamentos intrusivos e rituais que consomem tempo. É um quadro tratável com terapia comportamental. <a href=\"/toc-rio-grande\">Leia mais sobre TOC</a>.", ["TOC", "Personalidade obsessivo-compulsiva"])}
 {dem_section("trauma", "Trauma, autolesão e personalidade", "Um espaço seguro e sem julgamento para quem passou por eventos difíceis ou usa a autolesão para aliviar o sofrimento.", ["TEPT", "Automutilação", "Transtornos da personalidade"])}
 <p class="callout">Se você está em risco ou pensando em se machucar agora, ligue para o CVV no 188 (24 horas, gratuito) ou procure o SAMU (192). A terapia é um acompanhamento contínuo e não substitui o atendimento de urgência.</p>
 <h2 style="margin-top:40px">Dúvidas comuns</h2>
@@ -401,7 +420,6 @@ ON_FAQ = [
 online = f'''
 <section class="page-head"><div class="wrap">
   <div class="crumbs"><a href="/">Início</a> › Online e presencial</div>
-  <span class="eyebrow">Atendimento presencial e online</span>
   <h1>Psicóloga online e presencial em Rio Grande/RS</h1>
   <p class="lead">Escolha o formato que cabe na sua rotina: no consultório, no Centro de Rio Grande, ou por vídeo, de onde você estiver.</p>
   <div style="margin-top:22px">{wa_btn()}</div>
@@ -409,7 +427,6 @@ online = f'''
 <section class="block" style="padding-top:20px"><div class="wrap">
   <div class="grid-2">
     <div class="card">
-      <span class="eyebrow">Presencial</span>
       <h2 style="font-size:1.6rem">No consultório</h2>
       <p style="color:var(--ink)">{ADDR}.</p>
       <ul class="checks">
@@ -420,7 +437,6 @@ online = f'''
       </ul>
     </div>
     <div class="card">
-      <span class="eyebrow">Online</span>
       <h2 style="font-size:1.6rem">Por vídeo</h2>
       <p style="color:var(--ink)">Mesma estrutura e cuidado das sessões presenciais, com cerca de 50 minutos.</p>
       <ul class="checks">
@@ -457,7 +473,6 @@ IPE_FAQ = [
 ipe = f'''
 <section class="page-head"><div class="wrap">
   <div class="crumbs"><a href="/">Início</a> › IPE Saúde</div>
-  <span class="eyebrow">Convênio</span>
   <h1>Psicóloga que atende IPE Saúde em Rio Grande</h1>
   <p class="lead">Servidor ou dependente do IPE Saúde? Você pode fazer terapia comigo pelo seu plano, no consultório no Centro de Rio Grande.</p>
   <div style="margin-top:22px">{wa_btn("Agendar pelo IPE Saúde")}</div>
@@ -488,6 +503,10 @@ PAGES = [
      "Terapia ACT em Rio Grande/RS | Psicóloga Bruna Almeida",
      "Terapia de Aceitação e Compromisso (ACT) em Rio Grande com a psicóloga Bruna Almeida, especialista em ACT. Presencial no Centro e online.",
      act, [schema_business(), schema_faq(ACT_FAQ)], "Terapia ACT"),
+    ("/toc-rio-grande", "toc-rio-grande.html",
+     "Tratamento para TOC em Rio Grande/RS | Psicóloga Bruna Almeida",
+     "Psicóloga em Rio Grande que trata TOC com terapia comportamental e ACT. Pensamentos intrusivos, rituais, tricotilomania. Presencial e online, aceita IPE Saúde.",
+     toc, [schema_business(), schema_faq(TOC_FAQ)], "TOC"),
     ("/ansiedade-depressao-rio-grande", "ansiedade-depressao-rio-grande.html",
      "Psicóloga para ansiedade e depressão em Rio Grande | Bruna Almeida",
      "Terapia para ansiedade, pânico, depressão, estresse, fobia social e TOC em Rio Grande/RS. Psicóloga para adultos, presencial e online.",
