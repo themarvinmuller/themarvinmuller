@@ -151,7 +151,7 @@ def page(path, title, desc, body, schemas, crumb=None):
 <meta property="og:url" content="{canonical}">
 <meta name="geo.region" content="BR-RS">
 <meta name="geo.placename" content="Rio Grande">
-<meta name="theme-color" content="#12211f">
+<meta name="theme-color" content="#faf7f2">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
