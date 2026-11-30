@@ -122,6 +122,7 @@ def cta_band(title="Vamos conversar?", text="Agende sua primeira consulta, prese
 </div></section>'''
 
 CUR = ' aria-current="page"'
+REVEAL_JS = "<script>(function(){if(!('IntersectionObserver' in window))return;var els=document.querySelectorAll('section.block .wrap');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(el){el.classList.add('reveal');io.observe(el)})})();</script>"
 
 def page(path, title, desc, body, schemas, crumb=None):
     canonical = DOMAIN + (path if path != "/" else "/")
@@ -150,16 +151,16 @@ def page(path, title, desc, body, schemas, crumb=None):
 <meta property="og:url" content="{canonical}">
 <meta name="geo.region" content="BR-RS">
 <meta name="geo.placename" content="Rio Grande">
-<meta name="theme-color" content="#faf7f2">
+<meta name="theme-color" content="#12211f">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 {ld}
 </head>
 <body>
-<div class="draft">Rascunho para aprovação. Trechos em <em class="ph">[amarelo]</em> aguardam informações da Bruna.</div>
+<div class="draft">Rascunho para aprovação. Trechos <em class="ph">[marcados assim]</em> aguardam informações da Bruna.</div>
 <header class="site"><div class="wrap">
   <a class="brand" href="/"><strong>Bruna Almeida</strong><span>Psicóloga · CRP 07/24504</span></a>
   <button class="menu-btn" aria-expanded="false" aria-controls="menu" onclick="var n=document.getElementById('menu');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
@@ -171,7 +172,7 @@ def page(path, title, desc, body, schemas, crumb=None):
 <footer class="site"><div class="wrap">
   <div class="cols">
     <div>
-      <h4>Bruna Almeida · Psicóloga em Rio Grande/RS</h4>
+      <div class="fbrand">Bruna Almeida</div><h4>Psicóloga em Rio Grande/RS</h4>
       <p>Terapia comportamental e ACT para adultos.<br>CRP 07/24504</p>
       <p>{ADDR}</p>
     </div>
@@ -194,6 +195,7 @@ def page(path, title, desc, body, schemas, crumb=None):
     <br>© 2026 Bruna Almeida · Psicóloga · CRP 07/24504
   </div>
 </div></footer>
+{REVEAL_JS}
 <a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">{WA_SVG}</a>
 </body>
 </html>'''
@@ -210,10 +212,10 @@ HOME_FAQ = [
 ]
 
 home = f'''
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="display" aria-hidden="true">PRESENÇA</div><div class="wrap">
   <div>
     <span class="eyebrow">Psicóloga em Rio Grande/RS · Presencial e online</span>
-    <h1>Psicóloga em Rio Grande para adultos que querem viver com mais leveza</h1>
+    <h1>Psicóloga em Rio Grande para adultos que querem viver com <em>mais leveza</em></h1>
     <p class="lead">Sou a Bruna Almeida, psicóloga clínica especializada em Terapia de Aceitação e Compromisso (ACT). Ajudo adultos a lidar com ansiedade, depressão e momentos difíceis, para que voltem a investir no que importa para eles.</p>
     <div class="ctas">{wa_btn()}<a class="btn btn-ghost" href="/terapia-act-rio-grande">Conhecer a terapia ACT</a></div>
     <ul class="badges">
@@ -227,7 +229,7 @@ home = f'''
 
 <section class="block alt"><div class="wrap">
   <span class="eyebrow">Como posso ajudar</span>
-  <h2>Terapia para o que pesa no dia a dia</h2>
+  <h2>Terapia para o que <em>pesa</em> no dia a dia</h2>
   <p style="max-width:44em;color:var(--muted)">Atendo adultos em Rio Grande e região, no consultório no Centro ou por vídeo. Estes são alguns dos temas mais comuns na clínica:</p>
   <div class="grid-3" style="margin-top:28px">
     <div class="card"><h3>Ansiedade e pânico</h3><p>Preocupação constante, crises de pânico, agorafobia, medo que trava a rotina.</p><a class="more" href="/ansiedade-depressao-rio-grande#ansiedade">Saiba mais →</a></div>
@@ -262,7 +264,8 @@ home = f'''
   <div class="ph-block" style="min-height:320px;display:flex;align-items:center;justify-content:center">[Foto da Bruna no consultório ou do Edifício Le Grand]</div>
   <div>
     <span class="eyebrow">Sobre mim</span>
-    <h2>Bruna Almeida, psicóloga</h2>
+    <h2>Bruna <em>Almeida</em></h2>
+    <div class="stats"><div><strong>9+</strong><span>anos de clínica</span></div><div><strong>5,0</strong><span>31 avaliações</span></div><div><strong>ACT</strong><span>especialização</span></div></div>
     <p>Sou formada em Psicologia pela Universidade Federal do Rio Grande (FURG) {ph("ano: 2014 ou 2015?")}, mestre em Sociologia pela UFPel e especialista em Terapia de Aceitação e Compromisso (ACT). Também tenho formação em Psicoterapia Analítica Funcional (FAP) pelo Instituto CECONTE e especialização em trabalho social com famílias e comunidades.</p>
     <p>São {ph("9 ou 10")} anos de experiência clínica. Atuei como psicóloga na Prefeitura de Rio Grande e hoje sou professora do curso de Psicologia da Faculdade Anhanguera, onde também supervisiono estágios clínicos.</p>
     <p>{ph("Um parágrafo pessoal da Bruna: por que escolheu a psicologia, como gosta de conduzir as sessões")}</p>
@@ -272,7 +275,7 @@ home = f'''
 
 <section class="block"><div class="wrap">
   <span class="eyebrow">Como começar</span>
-  <h2>Do primeiro contato à primeira sessão</h2>
+  <h2>Do primeiro contato à <em>primeira sessão</em></h2>
   <div class="steps" style="margin-top:24px">
     <div><h3>Mande uma mensagem</h3><p>Pelo WhatsApp, conte brevemente o que procura e se prefere presencial, online ou IPE Saúde.</p></div>
     <div><h3>Escolha o horário</h3><p>Combinamos o melhor dia e horário para você. {ph("prazo médio para primeira consulta")}</p></div>
