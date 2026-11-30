@@ -28,6 +28,8 @@ PAGES = []  # (path, title) para sitemap e llms
 POSTS = sorted(POSTS, key=lambda p: p["date"], reverse=True)  # mais recentes primeiro
 FOTO_TAM = json.loads((ROOT / "static" / "fotos" / "tamanhos.json").read_text(encoding="utf-8")) if (ROOT / "static" / "fotos" / "tamanhos.json").exists() else {}
 MAIN_PHONE = SITE["phone"] or SITE["whatsapp"]          # telefone exibido (fixo; se vazio, o WhatsApp)
+WA_TEXT = "Olá! Vim pelo novo site da AgroAmbient."                # texto pronto dos links de WhatsApp
+WA_URL = ("https://wa.me/%s?text=%s" % (SITE["whatsapp_e164"], quote(WA_TEXT))) if SITE["whatsapp_e164"] else ""
 MAIN_PHONE_E164 = SITE["phone_e164"] or ("+" + SITE["whatsapp_e164"] if SITE["whatsapp_e164"] else "")
 
 # ---------------------------------------------------------------------------
@@ -250,11 +252,11 @@ def socials():
 
 def footer():
     svc_links = "".join('<li><a href="/servicos/%s/">%s</a></li>' % (s["slug"], e(s["name"])) for s in SERVICES[:7])
-    wa = ("https://wa.me/%s?text=%s" % (SITE["whatsapp_e164"], quote("Olá! Vim pelo site da AgroAmbient."))) if SITE["whatsapp_e164"] else "/contato/"
+    wa = WA_URL or "/contato/"
     wa_label = "Falar pelo WhatsApp" if SITE["whatsapp_e164"] else "Falar com a AgroAmbient"
     contato = []
     if SITE["whatsapp_e164"]:
-        contato.append('<li><a href="https://wa.me/%s" target="_blank" rel="noopener" data-track="whatsapp_click" data-local="rodape">WhatsApp %s</a></li>' % (SITE["whatsapp_e164"], SITE["whatsapp"]))
+        contato.append('<li><a href="%s" target="_blank" rel="noopener" data-track="whatsapp_click" data-local="rodape">WhatsApp %s</a></li>' % (e(WA_URL), SITE["whatsapp"]))
     if SITE["phone"]:
         contato.append('<li><a href="tel:%s" data-track="phone_click" data-local="rodape">%s</a></li>' % (SITE["phone_e164"], SITE["phone"]))
     contato.append('<li><a href="mailto:%s" data-track="email_click" data-local="rodape">%s</a></li>' % (SITE["email"], SITE["email"]))
@@ -490,7 +492,7 @@ ASSUNTOS = ["Estudos de fauna", "Licenciamento e assessoria", "Agro e produção
 
 def contact_block(heading="h2", title="Conte o que o seu empreendimento precisa."):
     opts = "".join('<option>%s</option>' % e(a) for a in ASSUNTOS)
-    wa = ('<a href="https://wa.me/%s" target="_blank" rel="noopener" data-track="whatsapp_click">%s</a>' % (SITE["whatsapp_e164"], SITE["whatsapp"])) if SITE["whatsapp_e164"] else \
+    wa = ('<a href="%s" target="_blank" rel="noopener" data-track="whatsapp_click">%s</a>' % (e(WA_URL), SITE["whatsapp"])) if SITE["whatsapp_e164"] else \
         ""
     if SITE["whatsapp_e164"]:
         intro, btn = "Preencha em 30 segundos. Ao enviar, o WhatsApp abre com a mensagem pronta para a nossa equipe.", "Enviar pelo WhatsApp"
