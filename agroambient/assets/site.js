@@ -97,7 +97,7 @@
       var nome=$("f-nome");
       if(!nome.value.trim()){msg.textContent="Preencha seu nome para continuar.";nome.focus();return null;}
       var cidade=$("f-cidade").value.trim(), texto=$("f-msg").value.trim();
-      var lines=["Olá, AgroAmbient! Vim pelo site.","","*Nome:* "+nome.value.trim(),"*Assunto:* "+sel.value];
+      var lines=["Olá, AgroAmbient! Vim pelo novo site.","","*Nome:* "+nome.value.trim(),"*Assunto:* "+sel.value];
       if(cidade) lines.push("*Cidade:* "+cidade);
       if(texto) lines.push("","*Mensagem:* "+texto);
       return lines.join("\n");
@@ -129,7 +129,7 @@
     var fcMsg=$("fcMsg");
     fc.addEventListener("submit",function(e){
       e.preventDefault();
-      var faltando=null, lines=["Olá, AgroAmbient! Quero me candidatar pelo site.",""];
+      var faltando=null, lines=["Olá, AgroAmbient! Quero me candidatar pelo novo site.",""];
       Array.prototype.forEach.call(fc.querySelectorAll("[data-label]"),function(el){
         var v=el.value.trim();
         if(el.required&&!v&&!faltando) faltando=el;
