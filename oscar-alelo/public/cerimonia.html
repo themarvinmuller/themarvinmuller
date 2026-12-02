@@ -106,6 +106,9 @@ $('#login').addEventListener('submit', async (e) => {
 });
 
 function build({ config, results, voters }) {
+  // Pessoa do Ano é a primeira na votação, mas o grande final da cerimônia.
+  const LAST = 'pessoa-do-ano';
+  results = [...results.filter((c) => c.id !== LAST), ...results.filter((c) => c.id === LAST)];
   slides = [];
   slides.push(() => `
     <img class="statue-big" src="/assets/statue.svg" alt="">
