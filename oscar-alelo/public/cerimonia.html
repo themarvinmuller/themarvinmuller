@@ -133,7 +133,7 @@ function build({ config, results, voters }) {
     slides.push({
       html: () => `${head}<div class="eyebrow" style="margin-top:20px">O Oscar vai para</div>
         <h1 class="winner-name">${cat.winners.map(esc).join('<br>')}</h1>
-        ${showVotes ? `<p class="votes">${votes} voto${votes > 1 ? 's' : ''} · ${!tie ? 'conversão confirmada' : cat.tiebreakBy === 'organizacao' ? 'desempate: preferência da organização' : 'desempate: chegou primeiro a esse número'}</p>` : ''}`,
+        ${showVotes ? `<p class="votes">${votes} voto${votes > 1 ? 's' : ''} · ${tie ? 'desempate: chegou primeiro a esse número' : 'conversão confirmada'}</p>` : ''}`,
       confetti: true,
     });
   });
