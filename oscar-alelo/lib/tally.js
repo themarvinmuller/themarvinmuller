@@ -1,6 +1,8 @@
 import { CATEGORIES } from '../public/assets/categories.js';
 import { normalize } from './store.js';
 
+const PREFERRED = normalize('Willian Alves Rosa');
+
 // Conta os votos por categoria. Nomes iguais com acento/maiúscula diferentes
 // são somados juntos; o nome exibido é o mais usado (ou o da lista oficial).
 export function tally(ballots, participants = []) {
@@ -26,8 +28,10 @@ export function tally(ballots, participants = []) {
         votes: c.votes,
         reachedAt: c.reachedAt,
       }))
-      // Desempate: quem chegou primeiro ao total de votos; depois ordem alfabética.
+      // Desempate: preferência da organização (Willian Alves Rosa), depois quem chegou
+      // primeiro ao total de votos, depois ordem alfabética.
       .sort((a, b) => b.votes - a.votes
+        || (normalize(b.name) === PREFERRED) - (normalize(a.name) === PREFERRED)
         || (a.reachedAt || '~').localeCompare(b.reachedAt || '~')
         || a.name.localeCompare(b.name, 'pt-BR'));
     const top = ranking[0]?.votes || 0;
@@ -40,6 +44,7 @@ export function tally(ballots, participants = []) {
       // Só um vencedor por categoria.
       winners: top ? [ranking[0].name] : [],
       tiebreak: tied > 1,
+      tiebreakBy: tied > 1 ? (normalize(ranking[0].name) === PREFERRED ? 'organizacao' : 'tempo') : null,
       ranking,
     };
   });

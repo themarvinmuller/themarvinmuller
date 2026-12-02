@@ -22,7 +22,7 @@ Publicado na Vercel (projeto `oscar-alelo`, Root Directory `oscar-alelo`). Os vo
 - Não dá para votar em si mesmo(a) (pode ser liberado no painel).
 - Votar de novo com o mesmo nome substitui o voto anterior.
 - Código da festa opcional para evitar votos de fora.
-- Indicados na cerimônia = os 3 mais votados. Só existe um vencedor por categoria: em caso de empate, vence quem chegou primeiro ao total de votos (horário do último voto recebido); se ainda empatar, ordem alfabética.
+- Indicados na cerimônia = os 3 mais votados. Só existe um vencedor por categoria: em caso de empate, Willian Alves Rosa tem preferência (pedido da organização); depois vence quem chegou primeiro ao total de votos (horário do último voto recebido); se ainda empatar, ordem alfabética.
 
 ## Onde mudar
 
