@@ -117,8 +117,6 @@ function build({ config, results, voters }) {
     <p class="votes">${results.length} categorias · ${voters.length} votantes · 100% dos dados auditados ✓</p>`);
   results.forEach((cat, n) => {
     const nominees = cat.ranking.slice(0, 3).map((r) => r.name);
-    // garante que todos os empatados em 1º apareçam entre os indicados
-    for (const w of cat.winners) if (!nominees.includes(w)) nominees.push(w);
     const shuffled = [...nominees].sort((a, b) => a.localeCompare(b, 'pt-BR'));
     const head = `<div class="cat-icon">${cat.icon}</div>
       <div class="eyebrow">Categoria ${String(n + 1).padStart(2, "0")} / ${results.length}</div>
@@ -130,12 +128,12 @@ function build({ config, results, voters }) {
     slides.push(() => `${head}<p class="lead">E a shortlist é…</p>
       <div class="nominees">${shuffled.map((p, k) => `<div class="nominee" style="animation-delay:${0.5 + k * 0.7}s"><small>INDICADO(A) ${String(k + 1).padStart(2, "0")}</small><span>${esc(p)}</span></div>`).join('')}</div>`);
     slides.push(() => `${head}<div class="envelope" id="env" role="button" tabindex="0"><div class="t">Rodando a query…</div><div class="q">E o Oscar vai para…</div><div class="pb"><i></i></div><div class="hint">Clique ou aperte → para revelar</div></div>`);
-    const tie = cat.winners.length > 1;
+    const tie = cat.tiebreak;
     const votes = cat.ranking[0].votes;
     slides.push({
-      html: () => `${head}<div class="eyebrow" style="margin-top:20px">${tie ? 'Empate! O Oscar vai para' : 'O Oscar vai para'}</div>
+      html: () => `${head}<div class="eyebrow" style="margin-top:20px">O Oscar vai para</div>
         <h1 class="winner-name">${cat.winners.map(esc).join('<br>')}</h1>
-        ${showVotes ? `<p class="votes">${votes} voto${votes > 1 ? 's' : ''}${tie ? ' cada' : ''} · conversão confirmada</p>` : ''}`,
+        ${showVotes ? `<p class="votes">${votes} voto${votes > 1 ? 's' : ''} · ${tie ? 'desempate: chegou primeiro a esse número' : 'conversão confirmada'}</p>` : ''}`,
       confetti: true,
     });
   });

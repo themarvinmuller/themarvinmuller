@@ -219,7 +219,7 @@ $('#loadResults').addEventListener('click', async () => {
         const d = document.createElement('div'); d.className = 'bar';
         d.innerHTML = '<div class="track"><div class="fill"></div><div class="lbl"></div></div><div class="n"></div>';
         d.querySelector('.fill').style.width = (row.votes / max) * 100 + '%';
-        d.querySelector('.lbl').textContent = (cat.winners.includes(row.name) ? '🏆 ' : '') + row.name;
+        d.querySelector('.lbl').textContent = (cat.winners.includes(row.name) ? '🏆 ' : '') + row.name + (cat.winners.includes(row.name) && cat.tiebreak ? ' (desempate)' : '');
         d.querySelector('.n').textContent = row.votes;
         el.append(d);
       }
