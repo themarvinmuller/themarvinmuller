@@ -19,10 +19,15 @@
 .lp-hero .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;margin-top:1.9rem}
 .lp-hero .ctas .small{max-width:30ch}
 .lp-hero .portrait{max-width:360px}
+/* Celular: foto no topo, como na Home (regras de .portrait em site.css) */
 @media (max-width:860px){
-  .lp-hero .wrap{grid-template-columns:1fr}
-  .lp-hero .portrait{order:2;justify-self:center;max-width:240px}
-  .lp-hero h1{max-width:18ch}
+  .lp-hero .wrap{grid-template-columns:1fr;padding-top:1.2rem;padding-bottom:2.6rem;gap:1.4rem}
+  .lp-hero .portrait{max-width:none}
+  .lp-hero h1{max-width:18ch;font-size:clamp(2.1rem,8.6vw,2.6rem);margin-top:.6rem}
+  .lp-hero .lede{font-size:1.06rem;margin-top:1rem}
+  .lp-hero .ctas{margin-top:1.5rem}
+  .lp-hero .ctas .btn{width:100%;justify-content:center}
+  .phases,.scenes,.lp-about,.svc-grid{margin-top:2rem}
 }
 
 /* Trilha de fases (maternidade) */
