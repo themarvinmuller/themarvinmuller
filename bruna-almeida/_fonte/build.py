@@ -137,7 +137,9 @@ LOTUS_D = ["M112.00,132.00 C137.00,97.00 125.75,52.00 112.00,32.00 C98.25,52.00 
 def _lotus():
     petals = "".join(f'<path class="p{i}" pathLength="1" d="{d}"/>' for i, d in enumerate(LOTUS_D))
     return (f'<svg class="lotus" viewBox="40 28 145 110" aria-hidden="true">'
-            f'<g fill="none" stroke="#F4F4F1" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">{petals}</g></svg>')
+            f'<ellipse class="r1" cx="112" cy="137" rx="46" ry="5" fill="none" stroke="#F4F4F1" stroke-width="1.4"/>'
+            f'<ellipse class="r2" cx="112" cy="137" rx="46" ry="5" fill="none" stroke="#F4F4F1" stroke-width="1.2"/>'
+            f'<g class="flor" fill="none" stroke="#F4F4F1" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">{petals}</g></svg>')
 
 RAIL = f'<div class="agua" aria-hidden="true">{_lotus()}</div>'
 

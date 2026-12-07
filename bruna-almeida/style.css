@@ -232,3 +232,39 @@ footer.site :focus-visible{outline-color:var(--sal)}
   .hero > .wrap{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%}
   .hero .agua{flex:none}
 }
+
+/* v12: lótus maior no topo da home, com abertura em etapas.
+   1) a linha d'água se estende  2) a pétala central se desenha  3) as laterais se desenham fechadas e abrem
+   4) uma ondulação sai da base. Tudo acontece uma vez só. */
+.agua .lotus .r1,.agua .lotus .r2{opacity:0}
+.hero .agua{height:236px}
+.hero .agua .lotus{width:250px}
+.hero .agua::before{transform-origin:calc(100% - max(24px,calc((100vw - var(--max))/2 + 24px)) - 125px) 50%;animation:linha 1.4s cubic-bezier(.2,.7,.2,1) both}
+.hero .agua .lotus path{transform-box:view-box;transform-origin:72px 104px}
+.hero .agua .lotus .p0{animation:abre 1.1s cubic-bezier(.3,.7,.2,1) .5s both}
+.hero .agua .lotus .p1{animation:abre 1.2s cubic-bezier(.3,.7,.2,1) .95s both,gira1 1.6s cubic-bezier(.2,.8,.2,1) .95s both}
+.hero .agua .lotus .p2{animation:abre 1.2s cubic-bezier(.3,.7,.2,1) .95s both,gira2 1.6s cubic-bezier(.2,.8,.2,1) .95s both}
+.hero .agua .lotus .p3{animation:abre 1.2s cubic-bezier(.3,.7,.2,1) 1.3s both,gira3 1.8s cubic-bezier(.2,.8,.2,1) 1.3s both}
+.hero .agua .lotus .p4{animation:abre 1.2s cubic-bezier(.3,.7,.2,1) 1.3s both,gira4 1.8s cubic-bezier(.2,.8,.2,1) 1.3s both}
+.hero .agua .lotus ellipse{transform-box:fill-box;transform-origin:50% 50%}
+.hero .agua .lotus .r1{animation:onda 2.2s ease-out 2.4s both}
+.hero .agua .lotus .r2{animation:onda 2.2s ease-out 2.9s both}
+@keyframes linha{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes gira1{from{transform:rotate(26deg)}to{transform:none}}
+@keyframes gira2{from{transform:rotate(-26deg)}to{transform:none}}
+@keyframes gira3{from{transform:rotate(58deg)}to{transform:none}}
+@keyframes gira4{from{transform:rotate(-58deg)}to{transform:none}}
+@keyframes onda{0%{opacity:0;transform:scale(.35)}25%{opacity:.6}100%{opacity:0;transform:scale(1.9)}}
+.page-head .agua .lotus{width:160px}
+.page-head .agua{height:140px}
+@media (max-width:640px){
+  .hero .agua{height:170px}
+  .hero .agua .lotus{width:170px}
+  .hero .agua::before{transform-origin:50% 50%}
+  .page-head .agua{height:96px}
+  .page-head .agua .lotus{width:96px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero .agua::before,.hero .agua .lotus path{animation:none !important}
+  .hero .agua .lotus ellipse{display:none}
+}
