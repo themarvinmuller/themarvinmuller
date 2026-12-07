@@ -9,6 +9,8 @@ OUT = os.path.join(ROOT, "dist")
 
 # PLACEHOLDER: domínio definitivo ainda não existe. Trocar quando comprar.
 DOMAIN = "https://www.psicologabrunaalmeida.com.br"
+PUBLIC = "https://bruna-almeida-psicologa.vercel.app"  # endereço de prévia, usado na imagem de compartilhamento
+FOTO = "bruna.jpg" if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "src", "bruna.jpg")) else None
 NOINDEX = True  # rascunho: não deixar o Google indexar o preview
 
 WA_NUM = "5553984477345"
@@ -169,6 +171,10 @@ def page(path, title, desc, body, schemas, crumb=None):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{PUBLIC}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="BR-RS">
 <meta name="geo.placename" content="Rio Grande">
 <meta name="theme-color" content="#6B1E2E">
@@ -180,7 +186,6 @@ def page(path, title, desc, body, schemas, crumb=None):
 {ld}
 </head>
 <body>
-<div class="draft">Rascunho para aprovação. Trechos <em class="ph">[marcados assim]</em> aguardam informações da Bruna.</div>
 <header class="site"><div class="wrap">
   <a class="brand" href="/" aria-label="Bruna Almeida, psicóloga. Página inicial"><img src="/logo.svg" alt="Bruna Almeida, psicóloga" width="187" height="62"></a>
   <button class="menu-btn" aria-expanded="false" aria-controls="menu" onclick="var n=document.getElementById('menu');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
@@ -207,7 +212,6 @@ def page(path, title, desc, body, schemas, crumb=None):
         <li><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @psibrunaalmeida</a></li>
         <li><a href="https://www.google.com/maps?q={MAPS_Q}" target="_blank" rel="noopener">Ver no Google Maps</a></li>
         <li><a href="{DOCTORALIA}" target="_blank" rel="noopener">Perfil no Doctoralia</a></li>
-        <li>Horários: {ph("dias e horários de atendimento")}</li>
       </ul>
     </div>
   </div>
@@ -234,6 +238,9 @@ HOME_FAQ = [
     ("Preciso de psiquiatra também?", "Depende do caso. Em alguns quadros, como TOC e depressão, o tratamento costuma funcionar melhor com terapia e acompanhamento psiquiátrico juntos. Se for indicado, eu converso com você sobre isso."),
 ]
 
+FOTO_HTML = (f'  <figure class="foto"><img src="/{FOTO}" alt="Bruna Almeida, psicóloga" width="480" height="600" loading="lazy"></figure>\n' if FOTO else "")
+SOBRE_CLS = "sobre" if FOTO else "sobre sem-foto"
+
 home = f'''
 <section class="hero"><div class="wrap">
   <h1>Bruna Almeida, psicóloga em Rio Grande</h1>
@@ -244,15 +251,14 @@ home = f'''
   </div>
 </div>{RAIL}</section>
 
-<section class="block" id="sobre"><div class="wrap sobre">
+<section class="block" id="sobre"><div class="wrap {SOBRE_CLS}">
   <div class="sobre-texto">
     <h2>Como eu trabalho</h2>
     <p>Sou psicóloga comportamental há cerca de 12 anos. A frase lá em cima resume o jeito como eu olho para o sofrimento: o que você faz, sente e pensa acontece num contexto, e tem uma razão de ser. Por isso as primeiras sessões são para entender em que situações o sofrimento aparece e o que faz ele se manter.</p>
     <p>Com isso em mãos, trabalhamos formas mais saudáveis de lidar com o que você sente. O objetivo é que, com o tempo, você consiga observar e cuidar de si mesmo sem depender da terapia. Cada caso pede um plano próprio. Não existe receita pronta.</p>
     <p class="mais"><a href="/terapia-comportamental-rio-grande">O que é terapia comportamental</a></p>
   </div>
-  <figure class="foto"><div class="ph-block">[Foto da Bruna: ela vai enviar]</div></figure>
-</div></section>
+{FOTO_HTML}</div></section>
 
 <section class="block temas"><div class="wrap">
   <h2>O que eu atendo</h2>
@@ -293,7 +299,7 @@ home = f'''
     <div><h3>Online</h3><p>Por vídeo, para qualquer cidade do Brasil e para brasileiros no exterior. <a href="/atendimento-online">Como funciona</a></p></div>
     <div><h3>IPE Saúde e Unimed</h3><p>O atendimento é particular, com desconto para quem tem esses planos. Emito nota fiscal para reembolso. <a href="/ipe-saude">Como funciona</a></p></div>
   </div>
-  <p class="nota">Sessões individuais de 50 minutos. Os valores são passados pelo WhatsApp. Horários: {ph("dias e horários")}</p>
+  <p class="nota">Sessões individuais de 50 minutos. Valores e horários são combinados pelo WhatsApp.</p>
 </div></section>
 
 <section class="block"><div class="wrap">
@@ -449,7 +455,7 @@ dem = f'''
   <p class="lead">Atendo adultos no Centro de Rio Grande e online. Veja os temas mais comuns na clínica e como a terapia comportamental e a ACT podem ajudar.</p>
   <div style="margin-top:24px">{wa_btn()}</div>
 </div></section>
-<section class="block" style="padding-top:48px"><div class="wrap" style="max-width:880px">
+<section class="block" style="padding-top:48px"><div class="wrap estreito">
 {dem_section("ansiedade", "Ansiedade, pânico e fobias", "Quando a preocupação toma conta, o corpo reage: coração acelerado, falta de ar, tensão, dificuldade para dormir. Na terapia você entende o que alimenta a ansiedade e aprende a agir mesmo quando ela aparece, sem deixar que ela decida por você.", ["Transtorno de ansiedade", "Ataques de pânico", "Agorafobia", "Fobias", "Mindfulness"])}
 {dem_section("toc", "TOC e pensamentos obsessivos", "Pensamentos intrusivos e rituais que consomem tempo. É um quadro tratável com terapia comportamental. <a href=\"/toc-rio-grande\">Leia mais sobre TOC</a>.", ["TOC", "Tricotilomania", "Escoriação"])}
 {dem_section("depressao", "Depressão e alterações de humor", "Desânimo, perda de interesse, cansaço e a sensação de que nada vai mudar. A terapia ajuda a retomar aos poucos atividades com sentido e a lidar com pensamentos que puxam para baixo.", ["Depressão", "Distimia", "Alterações do humor"])}
@@ -463,10 +469,9 @@ dem = f'''
 '''
 
 ON_FAQ = [
-    ("Qual plataforma é usada no atendimento online?", "[CONFIRMAR plataforma: Google Meet, WhatsApp vídeo, Zoom?]"),
+    ("Como funciona a sessão online?", "É uma chamada de vídeo de 50 minutos, no mesmo formato da sessão presencial. Os detalhes da chamada são combinados pelo WhatsApp."),
     ("Moro fora de Rio Grande. Posso fazer terapia com você?", "Sim. Atendo por vídeo pessoas de qualquer cidade do Brasil."),
     ("Moro fora do Brasil. Posso fazer terapia online?", "Sim. Atendo brasileiros que moram no exterior, em português. Combinamos o horário levando em conta o fuso de onde você está."),
-    ("Posso alternar entre online e presencial?", "[CONFIRMAR com a Bruna]"),
     ("Recebo nota fiscal?", "Sim. Emito nota fiscal eletrônica, que você pode usar para pedir reembolso se o seu plano oferecer."),
 ]
 
@@ -486,7 +491,6 @@ online = f'''
         <li>Para adultos em todo o Brasil</li>
         <li>Para brasileiros que moram no exterior</li>
         <li>Sem deslocamento, bom para rotinas corridas</li>
-        <li>Plataforma: {ph("Meet, Zoom, WhatsApp?")}</li>
       </ul>
     </div>
     <div class="format">
@@ -495,11 +499,11 @@ online = f'''
       <ul class="checks">
         <li>Perto de quem trabalha ou mora no Centro</li>
         <li>Opção para quem vem do Cassino ou de São José do Norte</li>
-        <li>Horários: {ph("dias e horários")}</li>
+        <li>Horários combinados pelo WhatsApp</li>
       </ul>
     </div>
   </div>
-  <div style="max-width:820px;margin:56px auto 0">
+  <div class="estreito-bloco" style="margin-top:56px">
     <h2>Dicas para a sessão online</h2>
     <ul class="checks">
       <li>Escolha um lugar onde ninguém possa ouvir a conversa.</li>
@@ -519,7 +523,6 @@ IPE_FAQ = [
     ("E quem tem Unimed?", "Vale o mesmo: atendimento particular com desconto e nota fiscal para você solicitar reembolso, se o seu plano cobrir."),
     ("Quanto é o desconto?", "Os valores são passados pelo WhatsApp. É só dizer qual plano você tem."),
     ("Consigo reembolso do valor?", "Depende das regras do seu plano. A nota fiscal é o documento que os planos costumam pedir. Antes de começar, confirme com o seu plano se ele reembolsa psicoterapia e quanto."),
-    ("O desconto vale para o atendimento online?", "[CONFIRMAR com a Bruna]"),
 ]
 
 ipe = f'''
@@ -575,6 +578,14 @@ PAGES = [
      ipe, [schema_business(), schema_faq([(q, a) for q, a in IPE_FAQ if "[" not in a])], "IPE e Unimed"),
 ]
 
+NOTFOUND = f'''
+<section class="page-head"><div class="wrap">
+  <h1>Esta página não existe</h1>
+  <p class="lead">O endereço pode ter mudado. Volte para o início ou fale comigo pelo WhatsApp.</p>
+  <div style="margin-top:24px"><a class="btn btn-wa" href="/">Voltar para o início</a></div>
+</div></section>
+'''
+
 LOGO_DIR = "/mnt/project-files/marca-bruna/logo-vagoneta"
 
 def main():
@@ -584,6 +595,12 @@ def main():
     shutil.copy(os.path.join(ROOT, "src", "style.css"), os.path.join(OUT, "style.css"))
     for src, dst in (("logo-horizontal.svg", "logo.svg"), ("logo-horizontal-escuro.svg", "logo-escuro.svg"), ("favicon.svg", "favicon.svg")):
         shutil.copy(os.path.join(ROOT, "src", dst) if os.path.exists(os.path.join(ROOT, "src", dst)) else os.path.join(LOGO_DIR, src), os.path.join(OUT, dst))
+    if FOTO:
+        shutil.copy(os.path.join(ROOT, "src", FOTO), os.path.join(OUT, FOTO))
+    if os.path.exists(os.path.join(ROOT, "src", "og.png")):
+        shutil.copy(os.path.join(ROOT, "src", "og.png"), os.path.join(OUT, "og.png"))
+    with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8") as f:
+        f.write(page("/404", "Página não encontrada | Bruna Almeida, psicóloga", "Página não encontrada.", NOTFOUND, []))
     for path, fname, title, desc, body, schemas, crumb in PAGES:
         with open(os.path.join(OUT, fname), "w", encoding="utf-8") as f:
             f.write(page(path, title, desc, body, schemas, crumb))
