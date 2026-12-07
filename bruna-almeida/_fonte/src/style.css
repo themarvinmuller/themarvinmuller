@@ -225,3 +225,10 @@ footer.site :focus-visible{outline-color:var(--sal)}
   .page-head .agua{height:84px}
   .page-head .agua .lotus{width:74px}
 }
+
+/* no celular o topo bordô ocupa a primeira tela inteira; a flor fica na base */
+@media (max-width:640px){
+  .hero{min-height:calc(100vh - 68px);min-height:calc(100svh - 68px);display:flex;flex-direction:column}
+  .hero > .wrap{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%}
+  .hero .agua{flex:none}
+}
