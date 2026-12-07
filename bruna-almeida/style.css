@@ -268,3 +268,34 @@ footer.site :focus-visible{outline-color:var(--sal)}
   .hero .agua::before,.hero .agua .lotus path{animation:none !important}
   .hero .agua .lotus ellipse{display:none}
 }
+
+/* landing pages do Google Ads: sem menu, WhatsApp no topo, provas logo abaixo */
+header.site.lp .wrap{justify-content:space-between}
+header.site.lp .btn-wa{color:#fff}
+.lp-head{padding-top:52px;padding-bottom:56px}
+.lp-kicker{color:var(--rosa-claro);margin:0 0 12px;font-size:1rem}
+.lp-head h1{max-width:15em}
+.lp-acao{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:26px}
+.lp-acao span{color:var(--rosa-claro);font-size:.95rem;max-width:22em}
+.lp-confianca{background:var(--branco);border-bottom:1px solid var(--linha)}
+.lp-confianca .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding-top:30px;padding-bottom:30px}
+.lp-confianca b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.1;color:var(--bordo)}
+.lp-confianca span{color:var(--cinza);font-size:.95rem}
+.lp-ajuda{display:grid;grid-template-columns:1.3fr .7fr;gap:64px;align-items:start}
+.lp-ajuda > div{max-width:38em}
+.lp-ajuda .foto{max-width:340px}
+.lp-meio{margin-top:40px}
+footer.site.lp{padding:36px 0 26px}
+footer.site.lp p{margin:0}
+footer.site.lp .legal{margin-top:20px}
+@media (max-width:900px){.lp-ajuda{grid-template-columns:1fr;gap:32px}.lp-ajuda .foto{max-width:300px}}
+@media (max-width:640px){
+  .lp-head{padding-top:26px;padding-bottom:32px}
+  .lp-kicker{font-size:.92rem;margin-bottom:8px}
+  .lp-head h1{font-size:2rem}
+  .lp-head .lead{font-size:1rem;line-height:1.55}
+  .lp-acao{margin-top:18px;gap:12px}
+  .lp-confianca .wrap{grid-template-columns:1fr;gap:14px;padding-top:22px;padding-bottom:22px}
+  .lp-confianca .wrap > div{display:grid;grid-template-columns:7.4em 1fr;gap:12px;align-items:baseline}
+  .lp-confianca b{font-size:1.25rem}
+}

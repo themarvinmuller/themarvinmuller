@@ -7,11 +7,24 @@ import json, os, re, shutil
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "dist")
 
-# PLACEHOLDER: domínio definitivo ainda não existe. Trocar quando comprar.
-DOMAIN = "https://www.psicologabrunaalmeida.com.br"
-PUBLIC = "https://bruna-almeida-psicologa.vercel.app"  # endereço de prévia, usado na imagem de compartilhamento
+# Domínio definitivo (ainda não registrado). Quando o domínio estiver apontado para a Vercel,
+# mude DOMINIO_ATIVO para True: canonical, sitemap e imagem de compartilhamento passam a usar o domínio
+# e o site sai do noindex.
+DOMINIO_ATIVO = False
+DOMAIN = "https://psibrunaalmeida.com.br"
+PREVIEW = "https://bruna-almeida-psicologa.vercel.app"
+PUBLIC = DOMAIN if DOMINIO_ATIVO else PREVIEW  # base da imagem de compartilhamento
+
+# Google Ads: preencha quando a conta existir (ex.: "AW-123456789" e "AW-123456789/AbCdEf").
+# Sem esses valores nenhum script de terceiros é carregado, mas todo clique no WhatsApp
+# já vai para o dataLayer como evento "whatsapp_click" (pronto para o Google Tag Manager).
+ADS_ID = ""        # ex.: "AW-123456789"
+ADS_WA_LABEL = ""  # rótulo da conversão "clique no WhatsApp"
+
+HORARIO = "Segunda a sexta, das 8h às 18h"
+HORARIO_NOTA = f"{HORARIO}, presencial ou online, com horário marcado."
 FOTO = "bruna.jpg" if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "src", "bruna.jpg")) else None
-NOINDEX = True  # rascunho: não deixar o Google indexar o preview
+NOINDEX = not DOMINIO_ATIVO  # enquanto não houver domínio, o preview não entra no Google
 
 WA_NUM = "5553984477345"
 WA_TXT = "Ol%C3%A1%2C%20Bruna!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta."
@@ -27,8 +40,37 @@ def ph(t):
 
 WA_SVG = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8C29 8.7 23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6-4.9 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.2-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6-.1-.2-.8-1.8-1-2.5-.3-.7-.5-.6-.8-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 2-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg>'
 
-def wa_btn(label="Agendar pelo WhatsApp", extra=""):
-    return f'<a class="btn btn-wa {extra}" href="{WA}" target="_blank" rel="noopener">{WA_SVG}{label}</a>'
+def wa_btn(label="Agendar pelo WhatsApp", extra="", href=None):
+    return f'<a class="btn btn-wa {extra}" href="{href or WA}" target="_blank" rel="noopener">{WA_SVG}{label}</a>'
+
+# Mensagem do WhatsApp por assunto, para a Bruna saber de onde veio o contato.
+WA_MSG = {
+    "toc": "Olá, Bruna! Vi sua página sobre TOC e gostaria de agendar uma consulta.",
+    "ansiedade": "Olá, Bruna! Vi sua página sobre ansiedade e depressão e gostaria de agendar uma consulta.",
+    "comportamental": "Olá, Bruna! Vi sua página sobre terapia comportamental e gostaria de agendar uma consulta.",
+    "act": "Olá, Bruna! Vi sua página sobre ACT e gostaria de agendar uma consulta.",
+    "ipe": "Olá, Bruna! Tenho IPE/Unimed e gostaria de saber sobre o desconto.",
+    "online": "Olá, Bruna! Vi seu site e gostaria de agendar uma consulta online.",
+}
+PAGE_ASSUNTO = {
+    "/toc-rio-grande": "toc", "/ansiedade-depressao-rio-grande": "ansiedade",
+    "/terapia-comportamental-rio-grande": "comportamental", "/terapia-act-rio-grande": "act",
+    "/ipe-saude": "ipe", "/atendimento-online": "online",
+}
+
+def wa_link(assunto):
+    from urllib.parse import quote
+    return f"https://wa.me/{WA_NUM}?text=" + quote(WA_MSG[assunto])
+
+# Só existe quando ADS_ID estiver preenchido: sem conta, nenhum script de terceiros é carregado.
+def gads_head():
+    if not ADS_ID:
+        return ""
+    return (f'<script async src="https://www.googletagmanager.com/gtag/js?id={ADS_ID}"></script>'
+            f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}"
+            f"gtag('js',new Date());gtag('config','{ADS_ID}');"
+            f"document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href*=\"wa.me\"],a[href^=\"tel:\"]');"
+            f"if(!a)return;gtag('event','conversion',{{send_to:'{ADS_ID}/{ADS_WA_LABEL}'}});}});</script>")
 
 NAV = [
     ("/", "Início"),
@@ -68,7 +110,11 @@ def schema_business():
         "knowsLanguage": "pt-BR",
         "sameAs": [DOCTORALIA, INSTAGRAM],
         "founder": {"@id": DOMAIN + "/#bruna"},
-        # PLACEHOLDER: openingHoursSpecification, image, geo — aguardando respostas
+        "image": DOMAIN + "/consultorio-poltronas.jpg",
+        "openingHoursSpecification": [{
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "08:00", "closes": "18:00"}],
     }
 
 def schema_person():
@@ -186,6 +232,7 @@ def page(path, title, desc, body, schemas, crumb=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,600;1,500&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
+{gads_head()}
 {ld}
 </head>
 <body>
@@ -203,6 +250,7 @@ def page(path, title, desc, body, schemas, crumb=None):
       <img class="flogo" src="/logo-escuro.svg" alt="Bruna Almeida, psicóloga" width="210" height="70">
       <p>Psicóloga clínica em Rio Grande/RS. Terapia comportamental e ACT para adultos.<br>CRP 07/24504</p>
       <p>{ADDR}</p>
+      <p>{HORARIO}, com horário marcado.</p>
     </div>
     <div>
       <h4>Páginas</h4>
@@ -237,6 +285,7 @@ HOME_FAQ = [
     ("Você atende pelo IPE Saúde ou pela Unimed?", "O atendimento é particular, mas dou desconto para quem tem IPE Saúde ou Unimed. Emito nota fiscal eletrônica, que você pode usar para pedir reembolso se o seu plano oferecer."),
     ("Você faz TCC?", "Muita gente procura por TCC, a terapia cognitivo-comportamental. Eu trabalho com terapia comportamental (análise do comportamento) e com a ACT, que faz parte da chamada terceira geração das terapias comportamentais. São abordagens da mesma família, com base em pesquisa, e na primeira consulta eu explico como funciona na prática."),
     ("Atende online?", "Sim. Atendo por vídeo pessoas de todo o Brasil e brasileiros que moram no exterior. A sessão online segue o mesmo formato da presencial."),
+    ("Quais são os horários?", "Atendo de segunda a sexta, das 8h às 18h, presencial ou online, sempre com horário marcado. O dia e a hora são combinados pelo WhatsApp."),
     ("Qual o valor da consulta?", "Os valores são passados pelo WhatsApp. O pagamento pode ser por Pix, dinheiro ou transferência, e há desconto para IPE Saúde e Unimed."),
     ("Preciso de psiquiatra também?", "Depende do caso. Em alguns quadros, como TOC e depressão, o tratamento costuma funcionar melhor com terapia e acompanhamento psiquiátrico juntos. Se for indicado, eu converso com você sobre isso."),
 ]
@@ -307,14 +356,14 @@ home = f'''
     <div><h3>Online</h3><p>Por vídeo, para qualquer cidade do Brasil e para brasileiros no exterior. <a href="/atendimento-online">Como funciona</a></p></div>
     <div><h3>IPE Saúde e Unimed</h3><p>O atendimento é particular, com desconto para quem tem esses planos. Emito nota fiscal para reembolso. <a href="/ipe-saude">Como funciona</a></p></div>
   </div>
-  <p class="nota">Sessões individuais de 50 minutos. Valores e horários são combinados pelo WhatsApp.</p>
+  <p class="nota">Sessões individuais de 50 minutos. Atendimento de segunda a sexta, das 8h às 18h, com horário marcado. Os valores são passados pelo WhatsApp.</p>
 </div></section>
 
 <section class="block"><div class="wrap">
   <h2>Como agendar</h2>
   <ol class="steps">
     <li><h3>Me chame no WhatsApp</h3><p>Diga se prefere presencial ou online e se tem IPE Saúde ou Unimed.</p></li>
-    <li><h3>Combinamos o horário</h3><p>Vemos juntos o melhor dia e horário.</p></li>
+    <li><h3>Combinamos o horário</h3><p>Atendo de segunda a sexta, das 8h às 18h. Vemos juntos o melhor dia.</p></li>
     <li><h3>Primeira consulta</h3><p>Conversamos sobre o que trouxe você até aqui. São 50 minutos, no consultório ou por vídeo.</p></li>
   </ol>
 </div></section>
@@ -331,6 +380,7 @@ home = f'''
     <div>
       <h3>Endereço</h3>
       <p>Edifício Le Grand, sala 905<br>Rua Zalony, 160, Centro<br>Rio Grande/RS</p>
+      <p>{HORARIO}, com horário marcado.</p>
       <p><a href="https://www.google.com/maps?q={MAPS_Q}" target="_blank" rel="noopener">Abrir no Google Maps</a></p>
     </div>
   </div>
@@ -485,9 +535,10 @@ dem = f'''
 '''
 
 ON_FAQ = [
-    ("Como funciona a sessão online?", "É uma chamada de vídeo de 50 minutos, no mesmo formato da sessão presencial. Os detalhes da chamada são combinados pelo WhatsApp."),
+    ("Como funciona a sessão online?", "É uma chamada de vídeo de 50 minutos, no mesmo formato da sessão presencial. Antes da sessão você recebe o link da chamada pelo WhatsApp. Basta um celular ou computador com câmera e internet."),
+    ("Quais são os horários?", "De segunda a sexta, das 8h às 18h (horário de Brasília), com horário marcado."),
     ("Moro fora de Rio Grande. Posso fazer terapia com você?", "Sim. Atendo por vídeo pessoas de qualquer cidade do Brasil."),
-    ("Moro fora do Brasil. Posso fazer terapia online?", "Sim. Atendo brasileiros que moram no exterior, em português. Combinamos o horário levando em conta o fuso de onde você está."),
+    ("Moro fora do Brasil. Posso fazer terapia online?", "Sim. Atendo brasileiros que moram no exterior, em português. Os horários seguem o horário de Brasília, de segunda a sexta, das 8h às 18h, e escolhemos juntos o que encaixa no seu fuso."),
     ("Recebo nota fiscal?", "Sim. Emito nota fiscal eletrônica, que você pode usar para pedir reembolso se o seu plano oferecer."),
 ]
 
@@ -515,7 +566,7 @@ online = f'''
       <ul class="checks">
         <li>Perto de quem trabalha ou mora no Centro</li>
         <li>Opção para quem vem do Cassino ou de São José do Norte</li>
-        <li>Horários combinados pelo WhatsApp</li>
+        <li>Segunda a sexta, das 8h às 18h</li>
       </ul>
     </div>
   </div>
@@ -594,6 +645,158 @@ PAGES = [
      ipe, [schema_business(), schema_faq([(q, a) for q, a in IPE_FAQ if "[" not in a])], "IPE e Unimed"),
 ]
 
+# ---------------------------------------------------------------- landing pages do Google Ads
+# Uma página por intenção de busca. Sem menu e sem links que tirem a pessoa da página:
+# o único caminho é o WhatsApp (no topo, no meio e no fim). Sempre noindex e fora do sitemap,
+# para não competir com as páginas de conteúdo no Google orgânico.
+
+CONFIANCA = [
+    ("12 anos", "de clínica como psicóloga comportamental"),
+    ("5,0", "de nota em 31 avaliações no Doctoralia"),
+    ("CRP 07/24504", "registro no Conselho Regional de Psicologia do RS"),
+]
+
+def lp_body(tema, kicker, h1, lead, ajuda_titulo, ajuda_texto, itens, faqs, cta_titulo, botao="Agendar pelo WhatsApp"):
+    link = wa_link(tema)
+    li = "".join(f"<li>{i}</li>" for i in itens)
+    conf = "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in CONFIANCA)
+    return f'''
+<section class="page-head lp-head"><div class="wrap">
+  <p class="lp-kicker">{kicker}</p>
+  <h1>{h1}</h1>
+  <p class="lead">{lead}</p>
+  <div class="lp-acao">{wa_btn(botao, href=link)}<span>{HORARIO}, presencial no Centro de Rio Grande ou online.</span></div>
+</div></section>
+
+<section class="lp-confianca"><div class="wrap">{conf}</div></section>
+
+<section class="block"><div class="wrap lp-ajuda">
+  <div>
+    <h2>{ajuda_titulo}</h2>
+    {ajuda_texto}
+    <ul class="list">{li}</ul>
+  </div>
+  <figure class="foto">{pic("bruna", "Bruna Almeida, psicóloga, sorrindo, em foto preto e branco", 800, 1000)}</figure>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2>Como começar</h2>
+  <ol class="steps">
+    <li><h3>Mande uma mensagem</h3><p>Pelo WhatsApp, diga se prefere presencial ou online. Se tiver IPE Saúde ou Unimed, avise para receber o valor com desconto.</p></li>
+    <li><h3>Escolha o horário</h3><p>Atendo de segunda a sexta, das 8h às 18h. Combinamos o dia que funciona para você.</p></li>
+    <li><h3>Primeira consulta</h3><p>50 minutos para entender o que está acontecendo e montar um plano para o seu caso.</p></li>
+  </ol>
+  <div class="lp-meio">{wa_btn(botao, href=link)}</div>
+</div></section>
+
+<section class="block consultorio"><div class="wrap">
+  <h2>O consultório</h2>
+  <p class="intro">Edifício Le Grand, sala 905, Rua Zalony, 160, Centro de Rio Grande. Para quem mora longe, a mesma terapia por vídeo.</p>
+  <div class="fotos-consultorio">
+    {pic("consultorio-poltronas", "Duas poltronas claras frente a frente, com uma mesinha e plantas, na sala de atendimento", 1400, 1050, "f-larga")}
+    {pic("consultorio-estante", "Estante de madeira com livros e plantas dividindo a sala do consultório", 840, 1050, "f-alta")}
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap estreito">
+  <h2>Perguntas frequentes</h2>
+  {faq_html(faqs)}
+</div></section>
+
+<section class="contato"><div class="wrap">
+  <h2>{cta_titulo}</h2>
+  <p>Me chame no WhatsApp. {HORARIO_NOTA}</p>
+  <a class="fone" href="{link}" target="_blank" rel="noopener">{TEL_FMT}</a>
+  <p class="fone-nota">WhatsApp e telefone</p>
+</div></section>
+'''
+
+def lp_page(path, title, desc, tema, body, faqs):
+    link = wa_link(tema)
+    head = page(path, title, desc, body, [schema_business(), schema_faq(faqs)])
+    # cabeçalho sem menu, rodapé curto, botão flutuante com a mensagem da página
+    head = re.sub(r'<header class="site">.*?</header>',
+        f'<header class="site lp"><div class="wrap"><span class="brand"><img src="/logo.svg" alt="Bruna Almeida, psicóloga" width="185" height="62"></span>{wa_btn("Agendar", "btn-sm", href=link)}</div></header>',
+        head, flags=re.S)
+    head = re.sub(r'<footer class="site">.*?</footer>',
+        f'''<footer class="site lp"><div class="wrap">
+  <p>Bruna Almeida, psicóloga clínica, CRP 07/24504<br>{ADDR}<br>{HORARIO}, com horário marcado</p>
+  <div class="legal">Este site não oferece atendimento de urgência. Em situação de crise, ligue para o CVV (188, 24 horas, gratuito) ou procure o SAMU (192) ou a emergência mais próxima.</div>
+</div></footer>''', head, flags=re.S)
+    head = head.replace(f'<a class="wa-float" href="{WA}"', f'<a class="wa-float" href="{link}"')
+    head = head.replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex, follow">')
+    return head
+
+LPS = [
+    ("/lp/toc", "toc",
+     "Tratamento para TOC em Rio Grande/RS | Psicóloga Bruna Almeida",
+     "Psicóloga em Rio Grande que trata TOC com terapia comportamental e ACT. Presencial no Centro e online. Agende pelo WhatsApp.",
+     dict(kicker="Bruna Almeida, psicóloga em Rio Grande",
+          h1="Tratamento para TOC em Rio Grande",
+          lead="Pensamentos que não saem da cabeça e rituais que tomam o seu dia têm tratamento. O TOC é um dos temas com que mais trabalho, com terapia comportamental e ACT.",
+          ajuda_titulo="Como a terapia ajuda no TOC",
+          ajuda_texto="<p>No TOC, o sofrimento cresce quando a pessoa trata os pensamentos obsessivos como verdade e tenta eliminá-los a qualquer custo. Na terapia trabalhamos essa relação com os pensamentos e a redução dos rituais, no seu ritmo. Quando é indicado, o tratamento acontece junto com acompanhamento psiquiátrico.</p><p>Alguns quadros que atendo:</p>",
+          itens=["Pensamentos intrusivos, inclusive de conteúdo sexual ou agressivo", "Contagem, verificação, limpeza ou organização repetidas", "Arrancar o cabelo (tricotilomania) ou coçar a pele até ferir", "Demora para começar ou terminar tarefas por causa dos rituais"],
+          faqs=[TOC_FAQ[0], TOC_FAQ[1], TOC_FAQ[4], TOC_FAQ[5]],
+          cta_titulo="Quer conversar sobre o que você está vivendo?")),
+    ("/lp/ansiedade-depressao", "ansiedade",
+     "Psicóloga para ansiedade e depressão em Rio Grande/RS | Bruna Almeida",
+     "Terapia para ansiedade, pânico e depressão em Rio Grande/RS. Psicóloga comportamental para adultos, presencial no Centro e online.",
+     dict(kicker="Bruna Almeida, psicóloga em Rio Grande",
+          h1="Psicóloga para ansiedade e depressão em Rio Grande",
+          lead="Preocupação o tempo todo, crises de pânico, desânimo que não passa. Atendo adultos com terapia comportamental e ACT, no Centro de Rio Grande ou por vídeo.",
+          ajuda_titulo="Como a terapia ajuda",
+          ajuda_texto="<p>Nas primeiras sessões a gente entende em que situações o sofrimento aparece e o que faz ele se manter. A partir disso você aprende a agir mesmo quando a ansiedade aparece e a retomar, aos poucos, as coisas que têm sentido para você. Uso também mindfulness, principalmente na ansiedade.</p><p>Atendo, entre outros:</p>",
+          itens=["Ansiedade generalizada e preocupação constante", "Ataques de pânico, agorafobia e fobias", "Depressão, desânimo e perda de interesse", "Medo de julgamento e dificuldade nas relações"],
+          faqs=[DEM_FAQ[0], HOME_FAQ[0], DEM_FAQ[2], DEM_FAQ[1]],
+          cta_titulo="Vamos conversar?")),
+    ("/lp/terapia-comportamental", "comportamental",
+     "Psicóloga comportamental em Rio Grande/RS | Terapia comportamental e TCC",
+     "Procurando TCC em Rio Grande? Terapia comportamental e ACT, da mesma família da TCC, com psicóloga especialista. Presencial e online.",
+     dict(kicker="Procurando TCC em Rio Grande?",
+          h1="Psicóloga comportamental em Rio Grande",
+          lead="Trabalho com terapia comportamental e ACT, abordagens da mesma família da TCC: com base em pesquisa, focadas no presente e com objetivos combinados com você.",
+          ajuda_titulo="Como é a terapia comportamental",
+          ajuda_texto="<p>Todo comportamento tem uma função. Nas primeiras sessões fazemos a análise funcional: em que situações o sofrimento aparece, o que vem antes, o que vem depois e o que mantém o problema. A partir disso montamos um plano para o seu caso.</p>",
+          itens=["Sessões individuais de 50 minutos, presenciais ou por vídeo", "Objetivos definidos junto com você", "Exercícios para o dia a dia, quando fizer sentido", "Para adultos com ansiedade, TOC, depressão e dificuldades nas relações"],
+          faqs=[TC_FAQ[0], TC_FAQ[1], TC_FAQ[2], HOME_FAQ[1]],
+          cta_titulo="Quer começar a terapia?")),
+    ("/lp/act", "act",
+     "Terapia ACT em Rio Grande/RS e online | Psicóloga Bruna Almeida",
+     "Terapia de Aceitação e Compromisso (ACT) com psicóloga especialista em ACT. Presencial no Centro de Rio Grande e online para todo o Brasil.",
+     dict(kicker="Bruna Almeida, especialista em ACT",
+          h1="Terapia ACT em Rio Grande e online",
+          lead="Sou especialista em Terapia de Aceitação e Compromisso e uso a ACT como base dos meus atendimentos, presenciais no Centro de Rio Grande e por vídeo.",
+          ajuda_titulo="O que muda com a ACT",
+          ajuda_texto="<p>Na ACT, o problema não são os pensamentos ou as emoções em si. O sofrimento cresce quando tratamos o que pensamos como verdade absoluta e quando gastamos energia tentando fugir de tudo que incomoda. Na terapia você aprende a:</p>",
+          itens=["Perceber os pensamentos como pensamentos", "Abrir espaço para emoções difíceis sem ser guiado por elas", "Fazer escolhas a partir dos seus valores", "Usar mindfulness no dia a dia"],
+          faqs=[ACT_FAQ[0], ACT_FAQ[1], ACT_FAQ[2], ACT_FAQ[3]],
+          cta_titulo="Quer saber se a ACT faz sentido para você?")),
+    ("/lp/ipe", "ipe",
+     "Psicóloga em Rio Grande com desconto para IPE Saúde e Unimed | Bruna Almeida",
+     "Tem IPE Saúde ou Unimed? Atendimento particular com desconto e nota fiscal para reembolso. Psicóloga em Rio Grande/RS, presencial e online.",
+     dict(kicker="Para quem tem IPE Saúde ou Unimed",
+          h1="Psicóloga em Rio Grande com desconto para IPE Saúde",
+          lead="O atendimento é particular, com valor especial para quem tem IPE Saúde ou Unimed e nota fiscal para você pedir reembolso ao seu plano.",
+          ajuda_titulo="Como funciona o desconto",
+          ajuda_texto="<p>É só avisar pelo WhatsApp qual plano você tem. Eu passo o valor com desconto e, depois de cada consulta, emito a nota fiscal eletrônica. Se o seu plano reembolsar psicoterapia, é com ela que você faz o pedido.</p><p>A terapia é a mesma para todos:</p>",
+          itens=["Terapia comportamental e ACT", "Para ansiedade, TOC, depressão e dificuldades nas relações", "Sessões de 50 minutos, no consultório ou por vídeo", "Atendimento para adultos"],
+          faqs=IPE_FAQ,
+          cta_titulo="Tem IPE Saúde ou Unimed?",
+          botao="Perguntar sobre o desconto")),
+    ("/lp/online", "online",
+     "Psicóloga online para todo o Brasil e exterior | Bruna Almeida",
+     "Terapia online com psicóloga comportamental, especialista em ACT. Para todo o Brasil e brasileiros no exterior. Agende pelo WhatsApp.",
+     dict(kicker="Terapia por vídeo, de onde você estiver",
+          h1="Psicóloga online para todo o Brasil e brasileiros no exterior",
+          lead="Sessões por vídeo de 50 minutos, com a mesma estrutura do atendimento presencial. Terapia comportamental e ACT para ansiedade, TOC, depressão e relações.",
+          ajuda_titulo="Como funciona",
+          ajuda_texto="<p>Antes da sessão você recebe o link da chamada pelo WhatsApp. Basta um celular ou computador com câmera e internet, num lugar onde você possa conversar com privacidade.</p>",
+          itens=["Para adultos em qualquer cidade do Brasil", "Para brasileiros que moram no exterior, em português", "Horários de segunda a sexta, das 8h às 18h (Brasília)", "Nota fiscal eletrônica para reembolso, se o seu plano oferecer"],
+          faqs=[ON_FAQ[0], ON_FAQ[2], ON_FAQ[1], ON_FAQ[-1]],
+          cta_titulo="Vamos começar?")),
+]
+
 NOTFOUND = f'''
 <section class="page-head"><div class="wrap">
   <h1>Esta página não existe</h1>
@@ -620,7 +823,15 @@ def main():
         f.write(page("/404", "Página não encontrada | Bruna Almeida, psicóloga", "Página não encontrada.", NOTFOUND, []))
     for path, fname, title, desc, body, schemas, crumb in PAGES:
         with open(os.path.join(OUT, fname), "w", encoding="utf-8") as f:
-            f.write(page(path, title, desc, body, schemas, crumb))
+            html = page(path, title, desc, body, schemas, crumb)
+            if path in PAGE_ASSUNTO:
+                html = html.replace(WA, wa_link(PAGE_ASSUNTO[path]))
+            f.write(html)
+    os.makedirs(os.path.join(OUT, "lp"), exist_ok=True)
+    for path, tema, title, desc, kw in LPS:
+        body = lp_body(tema, **kw)
+        with open(os.path.join(OUT, path.lstrip("/") + ".html"), "w", encoding="utf-8") as f:
+            f.write(lp_page(path, title, desc, tema, body, kw["faqs"]))
     urls = "".join(f"<url><loc>{DOMAIN}{p[0]}</loc></url>" for p in PAGES)
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
@@ -628,7 +839,7 @@ def main():
         f.write("User-agent: *\nDisallow: /\n" if NOINDEX else f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
     with open(os.path.join(OUT, "vercel.json"), "w") as f:
         json.dump({"cleanUrls": True, "trailingSlash": False}, f)
-    print("ok", len(PAGES), "páginas")
+    print("ok", len(PAGES), "páginas e", len(LPS), "landing pages")
 
 if __name__ == "__main__":
     main()
