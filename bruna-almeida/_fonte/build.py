@@ -239,7 +239,12 @@ HOME_FAQ = [
     ("Preciso de psiquiatra também?", "Depende do caso. Em alguns quadros, como TOC e depressão, o tratamento costuma funcionar melhor com terapia e acompanhamento psiquiátrico juntos. Se for indicado, eu converso com você sobre isso."),
 ]
 
-FOTO_HTML = (f'  <figure class="foto"><img src="/{FOTO}" alt="Bruna Almeida, psicóloga" width="480" height="600" loading="lazy"></figure>\n' if FOTO else "")
+def pic(name, alt, w, h, cls="", lazy=True):
+    ld = ' loading="lazy" decoding="async"' if lazy else ''
+    return (f'<picture class="{cls}"><source srcset="/{name}.webp" type="image/webp">'
+            f'<img src="/{name}.jpg" alt="{alt}" width="{w}" height="{h}"{ld}></picture>')
+
+FOTO_HTML = (f'  <figure class="foto">{pic("bruna", "Bruna Almeida, psicóloga, sorrindo, em foto preto e branco", 800, 1000)}</figure>\n' if FOTO else "")
 SOBRE_CLS = "sobre" if FOTO else "sobre sem-foto"
 
 home = f'''
@@ -312,12 +317,20 @@ home = f'''
   </ol>
 </div></section>
 
-<section class="block"><div class="wrap mapa-grid">
-  <div class="map"><iframe title="Mapa do consultório" loading="lazy" src="https://www.google.com/maps?q={MAPS_Q}&output=embed"></iframe></div>
-  <div>
-    <h2>Consultório</h2>
-    <p>Edifício Le Grand, sala 905<br>Rua Zalony, 160, Centro<br>Rio Grande/RS</p>
-    <p><a href="https://www.google.com/maps?q={MAPS_Q}" target="_blank" rel="noopener">Abrir no Google Maps</a></p>
+<section class="block consultorio"><div class="wrap">
+  <h2>O consultório</h2>
+  <p class="intro">Um espaço reservado no Centro de Rio Grande, no Edifício Le Grand.</p>
+  <div class="fotos-consultorio">
+    {pic("consultorio-poltronas", "Duas poltronas claras frente a frente, com uma mesinha e plantas, na sala de atendimento", 1400, 1050, "f-larga")}
+    {pic("consultorio-estante", "Estante de madeira com livros e plantas dividindo a sala do consultório", 840, 1050, "f-alta")}
+  </div>
+  <div class="mapa-grid">
+    <div class="map"><iframe title="Mapa do consultório" loading="lazy" src="https://www.google.com/maps?q={MAPS_Q}&output=embed"></iframe></div>
+    <div>
+      <h3>Endereço</h3>
+      <p>Edifício Le Grand, sala 905<br>Rua Zalony, 160, Centro<br>Rio Grande/RS</p>
+      <p><a href="https://www.google.com/maps?q={MAPS_Q}" target="_blank" rel="noopener">Abrir no Google Maps</a></p>
+    </div>
   </div>
 </div></section>
 
@@ -596,8 +609,9 @@ def main():
     shutil.copy(os.path.join(ROOT, "src", "style.css"), os.path.join(OUT, "style.css"))
     for src, dst in (("logo-horizontal.svg", "logo.svg"), ("logo-horizontal-escuro.svg", "logo-escuro.svg"), ("favicon.svg", "favicon.svg")):
         shutil.copy(os.path.join(ROOT, "src", dst) if os.path.exists(os.path.join(ROOT, "src", dst)) else os.path.join(LOGO_DIR, src), os.path.join(OUT, dst))
-    if FOTO:
-        shutil.copy(os.path.join(ROOT, "src", FOTO), os.path.join(OUT, FOTO))
+    for f in os.listdir(os.path.join(ROOT, "src")):
+        if f.endswith((".jpg", ".webp")):
+            shutil.copy(os.path.join(ROOT, "src", f), os.path.join(OUT, f))
     if os.path.exists(os.path.join(ROOT, "src", "og.png")):
         shutil.copy(os.path.join(ROOT, "src", "og.png"), os.path.join(OUT, "og.png"))
     with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8") as f:

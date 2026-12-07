@@ -104,7 +104,12 @@ section.block{padding:92px 0;border-top:1px solid var(--linha)}
 .foto{margin:0;aspect-ratio:4/5;background:#E7E2DC;display:flex;align-items:center;justify-content:center}
 .foto .ph-block{margin:24px}
 .sobre.sem-foto{grid-template-columns:1fr}
-.foto img{width:100%;height:100%;object-fit:cover;outline:1px solid rgba(0,0,0,.1);outline-offset:-1px}
+.foto{background:none}
+.foto picture,.fotos-consultorio picture{display:block;height:100%}
+.foto img,.fotos-consultorio img{width:100%;height:100%;object-fit:cover;outline:1px solid rgba(0,0,0,.1);outline-offset:-1px}
+.fotos-consultorio{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;margin:8px 0 56px;height:clamp(320px,38vw,470px)}
+.consultorio .mapa-grid h3{margin-top:0}
+@media (max-width:640px){.fotos-consultorio{grid-template-columns:1fr;height:auto}.fotos-consultorio .f-alta{aspect-ratio:4/5}.fotos-consultorio .f-larga{aspect-ratio:4/3}}
 @media (max-width:900px){.sobre{grid-template-columns:1fr;gap:40px}.foto{max-width:360px}}
 
 /* lista de temas: linhas, não cartões */
