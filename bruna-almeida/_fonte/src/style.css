@@ -1,4 +1,4 @@
-/* Bruna Almeida · v6. Uma ideia forte: o topo bordô com o trilho dos Molhes e a vagoneta.
+/* Bruna Almeida · v8. Uma ideia forte: o topo bordô com a linha d'água da marca e a flor de lótus.
    O resto fica calmo: sem rótulos em caixa alta, sem cartões, sem números decorativos. */
 :root{
   --sal:#F4F4F1;
@@ -70,18 +70,19 @@ nav.main .btn-wa{color:#fff}
 .hero .btn-wa:hover,.page-head .btn-wa:hover{background:#fff;color:var(--bordo)}
 .hero :focus-visible,.page-head :focus-visible{outline-color:var(--sal)}
 
-/* trilho dos Molhes: linha + dormentes + vagoneta */
-.trilho{position:relative;height:120px}
-.trilho::before{content:"";position:absolute;left:0;right:0;bottom:22px;height:3px;background:var(--sal);opacity:.9}
-.trilho::after{content:"";position:absolute;left:0;right:0;bottom:15px;height:7px;opacity:.28;
-  background:repeating-linear-gradient(90deg,var(--sal) 0 16px,transparent 16px 40px)}
-.trilho .cart{position:absolute;bottom:22px;right:max(24px,calc((100vw - var(--max))/2 + 24px));width:124px;height:auto;margin-bottom:-2px;
-  animation:vento 2.4s cubic-bezier(.16,.84,.3,1) .2s both}
-@keyframes vento{from{transform:translateX(-62vw)}to{transform:none}}
-@media (prefers-reduced-motion:reduce){.trilho .cart{animation:none}}
-.page-head .trilho{height:96px}
-.page-head .trilho .cart{width:92px}
-@media (max-width:640px){.trilho .cart{right:96px;width:104px}}
+/* linha d'água da marca: a onda vira a linha que atravessa o topo e a flor de lótus se desenha uma vez */
+.agua{position:relative;height:160px}
+.agua::before{content:"";position:absolute;left:0;right:0;bottom:24px;height:2.5px;background:var(--sal)}
+.agua .lotus{position:absolute;bottom:25px;right:max(24px,calc((100vw - var(--max))/2 + 24px));width:170px;height:auto;overflow:visible}
+.agua .lotus path[pathLength]{stroke-dasharray:1;stroke-dashoffset:0;animation:abre 1.6s cubic-bezier(.3,.7,.2,1) both}
+.agua .lotus .p0{animation-delay:.25s}
+.agua .lotus .p1,.agua .lotus .p2{animation-delay:.55s}
+.agua .lotus .p3,.agua .lotus .p4{animation-delay:.85s}
+@keyframes abre{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.agua .lotus path[pathLength]{animation:none}}
+.page-head .agua{height:104px}
+.page-head .agua .lotus{width:130px}
+@media (max-width:640px){.agua{height:110px}.agua .lotus{width:130px;right:92px}.page-head .agua .lotus{width:110px}}
 
 /* páginas internas */
 .page-head{padding:60px 0 0}

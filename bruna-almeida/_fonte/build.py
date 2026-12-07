@@ -127,18 +127,19 @@ def cta_band(title="Agende uma consulta", text="Me chame no WhatsApp. Atendo no 
 </div></section>'''
 
 
-def _vagoneta(H=104, x=64, base=108, ink="#F4F4F1", sail="#CDB79E", bg="#6B1E2E"):
-    cw=H*0.62; ch=H*0.13; wr=H*0.065; top=base-wr*2-ch
-    out=[f'<rect fill="{ink}" x="{x-cw/2:.1f}" y="{top:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="{H*0.015:.1f}"/>']
-    for dx in (-cw*0.30, cw*0.30):
-        out.append(f'<circle fill="{ink}" cx="{x+dx:.1f}" cy="{base-wr:.1f}" r="{wr:.1f}"/><circle fill="{bg}" cx="{x+dx:.1f}" cy="{base-wr:.1f}" r="{wr*0.38:.1f}"/>')
-    mx=x-cw*0.18; mt=top-H*0.84
-    out.append(f'<rect fill="{ink}" x="{mx-H*0.012:.1f}" y="{mt:.1f}" width="{H*0.024:.1f}" height="{top-mt:.1f}"/>')
-    by=top-H*0.07; bx=x+cw*0.42
-    out.append(f'<path fill="{sail}" d="M{mx+H*0.03:.1f},{mt+H*0.02:.1f} C{mx+H*0.30:.1f},{mt+H*0.22:.1f} {bx+H*0.02:.1f},{by-H*0.30:.1f} {bx:.1f},{by:.1f} L{mx+H*0.03:.1f},{by:.1f} Z"/>')
-    return f'<svg class="cart" viewBox="0 0 130 110" aria-hidden="true">{"".join(out)}</svg>'
+WAVE_D = "M16.00,142.30 C23.68,133.20 32.00,129.00 42.88,135.30 C53.12,141.60 64.00,129.70 80.00,136.00 L200.00,136.00 L200.00,138.52 L80.00,138.52 C64.00,138.70 53.12,150.60 42.88,144.30 C32.00,137.10 23.68,137.70 16.00,142.30 Z"
+LOTUS_D = ["M112.00,132.00 C137.00,97.00 125.75,52.00 112.00,32.00 C98.25,52.00 87.00,97.00 112.00,132.00",
+    "M109.00,132.00 C116.63,97.55 93.15,68.10 76.00,58.00 C72.05,77.50 78.27,114.65 109.00,132.00",
+    "M115.00,132.00 C145.73,114.65 151.95,77.50 148.00,58.00 C130.85,68.10 107.37,97.55 115.00,132.00",
+    "M107.00,132.00 C93.27,106.48 62.39,96.10 46.00,96.00 C54.01,110.30 78.03,132.32 107.00,132.00",
+    "M117.00,132.00 C145.97,132.32 169.99,110.30 178.00,96.00 C161.61,96.10 130.73,106.48 117.00,132.00"]
 
-RAIL = f'<div class="trilho" aria-hidden="true">{_vagoneta()}</div>'
+def _lotus():
+    petals = "".join(f'<path class="p{i}" pathLength="1" d="{d}"/>' for i, d in enumerate(LOTUS_D))
+    return (f'<svg class="lotus" viewBox="40 28 145 110" aria-hidden="true">'
+            f'<g fill="none" stroke="#F4F4F1" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">{petals}</g></svg>')
+
+RAIL = f'<div class="agua" aria-hidden="true">{_lotus()}</div>'
 
 CUR = ' aria-current="page"'
 REVEAL_JS = "<script>(function(){if(!('IntersectionObserver' in window))return;var els=document.querySelectorAll('section.block .wrap');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(el){el.classList.add('reveal');io.observe(el)})})();</script>"
@@ -187,7 +188,7 @@ def page(path, title, desc, body, schemas, crumb=None):
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a class="brand" href="/" aria-label="Bruna Almeida, psicóloga. Página inicial"><img src="/logo.svg" alt="Bruna Almeida, psicóloga" width="187" height="62"></a>
+  <a class="brand" href="/" aria-label="Bruna Almeida, psicóloga. Página inicial"><img src="/logo.svg" alt="Bruna Almeida, psicóloga" width="185" height="62"></a>
   <button class="menu-btn" aria-expanded="false" aria-controls="menu" onclick="var n=document.getElementById('menu');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
   <nav class="main" id="menu">{nav}{wa_btn("Agendar", "btn-sm")}</nav>
 </div></header>
@@ -275,7 +276,7 @@ home = f'''
   <h2>Por que ACT</h2>
   <div>
     <p>Sou especialista em Terapia de Aceitação e Compromisso. Na ACT, o problema não são os pensamentos ou as emoções em si. O sofrimento cresce quando tratamos o que pensamos como verdade absoluta, e quando gastamos energia tentando controlar ou fugir de tudo que incomoda.</p>
-    <p>É um pouco como a vagoneta à vela dos Molhes: ninguém escolhe o vento, mas dá para ajustar a vela e seguir na direção que importa. Na terapia você aprende a perceber os pensamentos de outro jeito e a fazer escolhas a partir dos seus valores. Uso também mindfulness, principalmente na ansiedade.</p>
+    <p>Na terapia você aprende a perceber os pensamentos de outro jeito e a fazer escolhas a partir dos seus valores. Uso também mindfulness, principalmente na ansiedade.</p>
     <p class="mais"><a href="/terapia-act-rio-grande">Entender melhor a ACT</a></p>
   </div>
 </div></section>
@@ -586,7 +587,7 @@ NOTFOUND = f'''
 </div></section>
 '''
 
-LOGO_DIR = "/mnt/project-files/marca-bruna/logo-vagoneta"
+LOGO_DIR = "/mnt/project-files/marca-bruna/logo-lotus"
 
 def main():
     if os.path.exists(OUT):
