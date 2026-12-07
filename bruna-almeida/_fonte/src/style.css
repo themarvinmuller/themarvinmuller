@@ -202,3 +202,21 @@ footer.site :focus-visible{outline-color:var(--sal)}
 /* WhatsApp flutuante */
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:30;width:56px;height:56px;border-radius:50%;background:var(--bordo);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(42,45,47,.12),0 8px 24px rgba(42,45,47,.18)}
 .wa-float svg{width:28px;height:28px}
+
+/* topo compacto no celular: a flor inteira cabe na primeira tela */
+@media (max-width:640px){
+  header.site .wrap{height:68px}
+  .brand img{height:50px}
+  nav.main{top:68px}
+  .hero{padding:28px 0 0}
+  .hero h1{font-size:.95rem;margin-bottom:10px}
+  .frase{font-size:2.45rem;line-height:1.02;margin-bottom:18px}
+  .hero-pe{gap:20px;padding-bottom:4px}
+  .hero-pe .lead{font-size:1rem;line-height:1.55}
+  .hero .btn{padding:13px 22px}
+  .agua{height:92px}
+  .agua::before{bottom:18px}
+  .agua .lotus{width:84px;bottom:19px;right:auto;left:50%;transform:translateX(-50%)}
+  .page-head .agua{height:84px}
+  .page-head .agua .lotus{width:74px}
+}
